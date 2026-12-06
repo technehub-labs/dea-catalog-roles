@@ -1,31 +1,47 @@
 id: roles:role-service-provisioning-manager
 type: Role
 name: Service Provisioning Manager
-description: >-
-  Owns the order-to-service flow: provisioning, activation, and the
-  fulfillment chain that turns a customer order into a live service,
-  accountable for provisioning SLAs and order fallout rates.
-version: 0.1.0
-lifecycle_status: proposed
+description: 'Owns the order-to-service flow: provisioning, activation, and the fulfillment chain that
+  turns a customer order into a live service, accountable for provisioning SLAs and order fallout rates.'
+version: 0.2.0
+lifecycle_status: active
 tags:
-  - functional
-  - operations
+- functional
+- operations
 metadata:
   catalog: technehub-labs/dea-catalog-roles
   metamodel_version: v0.3.0
   industries:
-    - telecom
+  - telecom
+  evidence_rating: E5
+  evidence_ladder:
+  - stage: E1-recurrence
+    date: '2026-12-06'
+    reference: curated specialist seed (TAXONOMY.md class; catalog seed tranches)
+  - stage: E2-corroboration
+    date: '2026-12-06'
+    reference: 'cross-catalog corroboration: the record''s requires-edge target is published and admitted
+      in dea-catalog-skills (CR-DEA-SKL-03; EVIDENCE.md S5)'
+  - stage: E3-enterprise-generality
+    date: '2026-12-06'
+    reference: TAXONOMY.md specialist accountability (cross-industry generality argument at curation)
+  - stage: E4-distinctness
+    date: '2026-12-06'
+    reference: bulk distinctness sweep appended to docs/distinctness-register.md (CR-DEA-ROL-25)
+  - stage: E5-review
+    date: '2026-12-06'
+    reference: change-requests/CR-DEA-ROL-25.md (owner-directed bulk review; scope and limits stated in
+      the CR)
 relationships:
-  - id: roles:rel-spm-requires-spm-skill
-    source_id: roles:role-service-provisioning-manager
-    target_id: skills:skill-service-provisioning
-    relationship_type: requires
-    status: proposed
-    rationale: >-
-      The role cannot be fulfilled without service provisioning competency
-      (SKL -> ROL "required by", OpenDEAM v0.3.0). Telco discovery pass 1.
-    provenance:
-      type: discovery
-      reference: industries/telecom.yaml
-      asserted_by: catalog-seed
-      verification_status: unverified
+- id: roles:rel-spm-requires-spm-skill
+  source_id: roles:role-service-provisioning-manager
+  target_id: skills:skill-service-provisioning
+  relationship_type: requires
+  status: proposed
+  rationale: The role cannot be fulfilled without service provisioning competency (SKL -> ROL "required
+    by", OpenDEAM v0.3.0). Telco discovery pass 1.
+  provenance:
+    type: discovery
+    reference: industries/telecom.yaml
+    asserted_by: catalog-seed
+    verification_status: unverified

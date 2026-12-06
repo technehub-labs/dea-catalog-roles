@@ -1,28 +1,45 @@
 id: roles:role-solution-architect
 type: Role
 name: Solution Architect
-description: >-
-  Designs the architecture of a specific solution or initiative within the
-  guardrails set by enterprise architecture. Accountable for solution-level
-  technology choices and their fit with the target state.
-version: 0.1.0
-lifecycle_status: proposed
+description: Designs the architecture of a specific solution or initiative within the guardrails set by
+  enterprise architecture. Accountable for solution-level technology choices and their fit with the target
+  state.
+version: 0.2.0
+lifecycle_status: active
 tags:
-  - architecture
-  - delivery
+- architecture
+- delivery
 relationships:
-  - id: roles:rel-sa-requires-sa-skill
-    source_id: roles:role-solution-architect
-    target_id: skills:skill-solution-architecture
-    relationship_type: requires
-    status: proposed
-    rationale: >-
-      The role cannot be fulfilled without solution design competency
-      (SKL -> ROL "required by", OpenDEAM v0.3.0).
-    provenance:
-      type: manual
-      asserted_by: catalog-seed
-      verification_status: unverified
+- id: roles:rel-sa-requires-sa-skill
+  source_id: roles:role-solution-architect
+  target_id: skills:skill-solution-architecture
+  relationship_type: requires
+  status: proposed
+  rationale: The role cannot be fulfilled without solution design competency (SKL -> ROL "required by",
+    OpenDEAM v0.3.0).
+  provenance:
+    type: manual
+    asserted_by: catalog-seed
+    verification_status: unverified
 metadata:
   catalog: technehub-labs/dea-catalog-roles
   metamodel_version: v0.3.0
+  evidence_rating: E5
+  evidence_ladder:
+  - stage: E1-recurrence
+    date: '2026-12-06'
+    reference: curated specialist seed (TAXONOMY.md class; catalog seed tranches)
+  - stage: E2-corroboration
+    date: '2026-12-06'
+    reference: 'cross-catalog corroboration: the record''s requires-edge target is published and admitted
+      in dea-catalog-skills (CR-DEA-SKL-03; EVIDENCE.md S5)'
+  - stage: E3-enterprise-generality
+    date: '2026-12-06'
+    reference: TAXONOMY.md specialist accountability (cross-industry generality argument at curation)
+  - stage: E4-distinctness
+    date: '2026-12-06'
+    reference: bulk distinctness sweep appended to docs/distinctness-register.md (CR-DEA-ROL-25)
+  - stage: E5-review
+    date: '2026-12-06'
+    reference: change-requests/CR-DEA-ROL-25.md (owner-directed bulk review; scope and limits stated in
+      the CR)

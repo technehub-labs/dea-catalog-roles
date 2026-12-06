@@ -1,33 +1,48 @@
 id: roles:role-public-finance-manager
 type: Role
 name: Public Finance Manager
-description: >-
-  Manages the public budget cycle: budget preparation and justification,
-  in-year allocation and control, and the financial reporting and audit
-  trail that supports legislative oversight.
-version: 0.1.0
-lifecycle_status: proposed
+description: 'Manages the public budget cycle: budget preparation and justification, in-year allocation
+  and control, and the financial reporting and audit trail that supports legislative oversight.'
+version: 0.2.0
+lifecycle_status: active
 tags:
-  - functional
-  - finance
+- functional
+- finance
 metadata:
   catalog: technehub-labs/dea-catalog-roles
   metamodel_version: v0.3.0
   industries:
-    - public-sector
+  - public-sector
+  evidence_rating: E5
+  evidence_ladder:
+  - stage: E1-recurrence
+    date: '2026-12-06'
+    reference: curated specialist seed (TAXONOMY.md class; catalog seed tranches)
+  - stage: E2-corroboration
+    date: '2026-12-06'
+    reference: 'cross-catalog corroboration: the record''s requires-edge target is published and admitted
+      in dea-catalog-skills (CR-DEA-SKL-03; EVIDENCE.md S5)'
+  - stage: E3-enterprise-generality
+    date: '2026-12-06'
+    reference: TAXONOMY.md specialist accountability (cross-industry generality argument at curation)
+  - stage: E4-distinctness
+    date: '2026-12-06'
+    reference: bulk distinctness sweep appended to docs/distinctness-register.md (CR-DEA-ROL-25)
+  - stage: E5-review
+    date: '2026-12-06'
+    reference: change-requests/CR-DEA-ROL-25.md (owner-directed bulk review; scope and limits stated in
+      the CR)
 relationships:
-  - id: roles:rel-pfm-requires-pf-skill
-    source_id: roles:role-public-finance-manager
-    target_id: skills:skill-public-finance-management
-    relationship_type: requires
-    status: proposed
-    rationale: >-
-      The role cannot be fulfilled without public finance management
-      competency (SKL -> ROL "required by", OpenDEAM v0.3.0). Public-sector
-      discovery pass 1; adjacent to Treasury Manager (budget-cycle
-      accountability vs balance-sheet liquidity; E4 sweep tests).
-    provenance:
-      type: discovery
-      reference: industries/public-sector.yaml
-      asserted_by: catalog-seed
-      verification_status: unverified
+- id: roles:rel-pfm-requires-pf-skill
+  source_id: roles:role-public-finance-manager
+  target_id: skills:skill-public-finance-management
+  relationship_type: requires
+  status: proposed
+  rationale: The role cannot be fulfilled without public finance management competency (SKL -> ROL "required
+    by", OpenDEAM v0.3.0). Public-sector discovery pass 1; adjacent to Treasury Manager (budget-cycle
+    accountability vs balance-sheet liquidity; E4 sweep tests).
+  provenance:
+    type: discovery
+    reference: industries/public-sector.yaml
+    asserted_by: catalog-seed
+    verification_status: unverified
