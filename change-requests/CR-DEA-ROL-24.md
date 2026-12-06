@@ -5,6 +5,7 @@
 | CR id | CR-DEA-ROL-24 |
 | Owner | Emmanuel A. Otchere |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Status | Proposed |
 | Date | 2026-11-12 |
 | Scope | dea-catalog-roles (entities/v1-alpha layout, CATALOG.yaml paths, scripts/) |

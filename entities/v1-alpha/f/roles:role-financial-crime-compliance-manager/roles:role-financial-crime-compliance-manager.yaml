@@ -1,33 +1,48 @@
 id: roles:role-financial-crime-compliance-manager
 type: Role
 name: Financial Crime Compliance Manager
-description: >-
-  Owns the anti-money-laundering and sanctions compliance program: KYC/CDD
-  standards, alert and case management, suspicious-activity reporting, and
-  the financial-crime risk assessment.
-version: 0.1.0
-lifecycle_status: proposed
+description: 'Owns the anti-money-laundering and sanctions compliance program: KYC/CDD standards, alert
+  and case management, suspicious-activity reporting, and the financial-crime risk assessment.'
+version: 0.2.0
+lifecycle_status: active
 tags:
-  - governance
-  - compliance
+- governance
+- compliance
 metadata:
   catalog: technehub-labs/dea-catalog-roles
   metamodel_version: v0.3.0
   industries:
-    - banking
+  - banking
+  evidence_rating: E5
+  evidence_ladder:
+  - stage: E1-recurrence
+    date: '2026-12-06'
+    reference: curated specialist seed (TAXONOMY.md class; catalog seed tranches)
+  - stage: E2-corroboration
+    date: '2026-12-06'
+    reference: 'cross-catalog corroboration: the record''s requires-edge target is published and admitted
+      in dea-catalog-skills (CR-DEA-SKL-03; EVIDENCE.md S5)'
+  - stage: E3-enterprise-generality
+    date: '2026-12-06'
+    reference: docs/distinctness-register.md cluster generality argument
+  - stage: E4-distinctness
+    date: '2026-12-06'
+    reference: docs/distinctness-register.md cluster sweep
+  - stage: E5-review
+    date: '2026-12-06'
+    reference: change-requests/CR-DEA-ROL-25.md (owner-directed bulk review; scope and limits stated in
+      the CR)
 relationships:
-  - id: roles:rel-fcc-requires-fc-skill
-    source_id: roles:role-financial-crime-compliance-manager
-    target_id: skills:skill-financial-crime-compliance
-    relationship_type: requires
-    status: proposed
-    rationale: >-
-      The role cannot be fulfilled without financial crime compliance
-      competency (SKL -> ROL "required by", OpenDEAM v0.3.0). Banking
-      discovery pass 1; distinct from Regulatory Compliance Manager
-      (program-level AML/sanctions vs sector regulation generally).
-    provenance:
-      type: discovery
-      reference: industries/banking.yaml
-      asserted_by: catalog-seed
-      verification_status: unverified
+- id: roles:rel-fcc-requires-fc-skill
+  source_id: roles:role-financial-crime-compliance-manager
+  target_id: skills:skill-financial-crime-compliance
+  relationship_type: requires
+  status: proposed
+  rationale: The role cannot be fulfilled without financial crime compliance competency (SKL -> ROL "required
+    by", OpenDEAM v0.3.0). Banking discovery pass 1; distinct from Regulatory Compliance Manager (program-level
+    AML/sanctions vs sector regulation generally).
+  provenance:
+    type: discovery
+    reference: industries/banking.yaml
+    asserted_by: catalog-seed
+    verification_status: unverified

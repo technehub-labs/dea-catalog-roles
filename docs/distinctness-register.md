@@ -93,3 +93,23 @@ cluster.
 
 - Claims Operations, Payments Operations, Citizen Services Operations:
   sweep at next admission from that set
+
+## Bulk sweep (CR-DEA-ROL-25, 2026-12-06)
+
+Programmatic distinctness sweep over the full corpus before the bulk E5
+admission. Method: normalized-name collisions (casefold + strip), id
+collisions, and (domain, function, seniority_band) tuple collisions across
+all 1252 records.
+
+| Check | Result |
+|---|---|
+| normalized-name collisions | 0 |
+| id collisions | 0 |
+| (domain, function, seniority) collisions | 0 |
+| records without domain/function metadata (specialist seeds) | 34 |
+
+**Outcome:** no collisions; every cataloged role name is unique as written.
+The per-cluster manual arguments above remain the E4 evidence for the
+specialist roles they cover; this sweep is the E4 evidence for the bulk
+admission of the remaining corpus. Review outcome recorded per
+GOVERNANCE.md S4 in change-requests/CR-DEA-ROL-25.md.
