@@ -1,80 +1,409 @@
-# OpenDEA Roles (dea-catalog-roles)
+# OpenDEA Role Catalogue
 
-> DEA catalog for **Role** — OpenDEAM v0.3.0 (ADR-0003).
+> A governed, evidence-led reference catalogue of enterprise Roles: the responsibilities, accountabilities and required competencies that connect an organisation's operating model to the people, teams, systems and AI agents that perform its work.
 
-## Role (`ROL`)
+[![OpenDEAM entity](https://img.shields.io/badge/OpenDEAM-ROL-2457A7)](https://technehub-labs.github.io/metamodel/?entity=ROL)
+[![Metamodel](https://img.shields.io/badge/metamodel-v0.3.0-64748b)](https://github.com/technehub-labs/dea-metamodel)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-- **Entity id:** `dea:entity-role`
-- **Allocation:** L3 · L3-people-skills-culture
-- **Status:** proposed
+**Repository:** `technehub-labs/dea-catalog-roles`  
+**Entity:** Role (`ROL`) · `dea:entity-role`  
+**OpenDEAM allocation:** L3 · `L3-people-skills-culture`  
+**Model reference:** OpenDEAM v0.3.0 (ADR-0003)  
+**Catalogue record:** `CATALOG.yaml`  
+**Normative entity contract:** [Role schema](schemas/role.schema.json)
 
-A defined set of required Skills and responsibilities that an Actor fulfills within an Organizational Unit.
+---
 
-## Relationships (from the OpenDEAM model)
+## 1. What this repository is
 
-- **ROL → AC** — fulfilled by (realization, 1:0..N)
-- **SKL → ROL** — required by (dependency, 0..N:0..N)
+The OpenDEA Role Catalogue publishes governed, machine-readable definitions of **enterprise Roles**. It provides a reusable reference for describing the responsibilities and accountabilities an enterprise needs to organise, govern and deliver its work, together with the Skills required to fulfil those responsibilities and the Actors that may fulfil them.
 
-## Allocation contract
+A Role is an enduring enterprise construct. It is not the person currently doing a job, a vacancy in an organisation chart, a job title copied from a labour-market source, or a competency in isolation. It describes a recognisable bundle of responsibilities and required Skills that can be allocated to an eligible Actor in an organisational context.
 
-This repo's `metamodel-pointer.yaml` is validated in CI against the pinned
-OpenDEAM root model (`v0.3.0`) via the reusable
-`validate-against-model.yml` workflow. Drift fails CI.
+This separation makes Role useful across organisational structures, operating models and delivery arrangements. The same Role definition can be used in different organisational units, instantiated in different positions, or fulfilled by different kinds of Actor without changing the identity of the Role itself.
 
-Content (entity instances) lands when the entity promotes from
-`proposed` to `planned`/`scaffold` per the model lifecycle.
+The catalogue is therefore more than a list of occupations. It is a semantic reference asset connecting **organisational accountability, competency requirements and work execution**.
 
-## Catalog structure
+### Why a Role catalogue matters
 
-- `CATALOG.yaml` — catalog envelope and entity index
-- `entities/v1-alpha/` — Role instances (validate against `schemas/role.schema.json`)
-- `schemas/` — vendored OpenDEAM schemas pinned to the metamodel
-- `dependencies.yaml` — cross-catalog edges (SKL → ROL, ROL → AC)
-- `TAXONOMY.md` — role classification axis
-- `change-requests/`, `contributions/` — governance queues
-- `scripts/validate_entities.py` — schema validation, run in CI
-  (`validate-entities.yml`) alongside pointer validation
-- `scripts/check_cross_catalog_refs.py` — verifies `skills:`/`actors:`
-  references resolve against partner catalogs (warning until they publish
-  entities; failure on unknown namespaces or contradicting a published list)
-- `GOVERNANCE.md` / `EVIDENCE.md` — change control and evidence method
-  (CR-DEA-ROL series)
-- `INDUSTRIES.md` + `industries/` — industry discovery program and per-industry
-  registers/demand lists (first slice: telecom)
-- `change-requests/` — CR-DEA-ROL index and documents
-- `ingestion/` — bulk ingestion source + integrity manifest
-  (CR-ROL-RICH-000 batch: 6000 candidate roles, 12 industry slices × 500,
-  30 domains each); gated in CI by `validate-ingestion.yml`
-- `scripts/materialize_roles.py` — materializes admitted bulk rows as
-  entities (bounded by CR admission; existing instances win on collision)
+Enterprises need to answer distinct but connected questions:
 
-## Catalog scale
+- **What work and accountability must be covered?** Roles describe responsibility-bearing constructs.
+- **What competencies are required?** Skills express the competencies a Role requires.
+- **Who or what performs the work?** Actors represent the performers that fulfil Roles.
+- **Where does accountability sit?** Organisational context and operating-model design locate Roles within the enterprise.
+- **How is work carried out?** Processes, procedures, controls and services provide the operational context in which Roles act.
+- **How can work be redesigned?** Separating Role from Actor allows responsibilities to be reassigned across human, team, system and AI-enabled execution models without conflating the responsibility with its current performer.
 
-| Metric | Value |
-|---|---|
-| Candidate Role entities in bulk batch | 6000 |
-| Industry slices | 12 (500 roles each, 30 domains per slice) |
-| Role functions (naming families) | 18 |
-| Taxonomy primary classes covered | 5 of 5 |
-| Seniority bands | 6 |
-| Primary SKL → ROL edges asserted | 6000 (+6000 secondary, unverified) |
-| Source schema | `schemas/role.schema.json` (OpenDEAM v0.3.0, ADR-0003) |
+A consistent Role vocabulary supports organisation design, workforce and competency planning, responsibility allocation, operating-model design, process and procedure engineering, governance, control design and agentic transformation.
 
-## Rich role facets
+## 2. Role as an enterprise concept
 
-Bulk ingestion rows carry these facets beyond the base schema. Facets never
-widen identity or membership; they are provenance and classification only.
+OpenDEAM identifies Role as the entity `ROL`, allocated to L3 `people-skills-culture`. The pinned Role schema describes it as:
 
-| Facet | Schema home | Convention |
+> A defined set of required Skills and responsibilities that an Actor fulfills within an Organizational Unit.
+
+This definition has several implications:
+
+1. **Responsibility-bearing:** a Role is defined by the responsibilities and accountabilities associated with it, not merely by its label.
+2. **Competency-informed:** the Skills associated with a Role express what an eligible performer needs to know or be able to do.
+3. **Performer-independent:** the Role exists as a modelled construct independently of the Actor currently fulfilling it.
+4. **Contextual:** a Role is fulfilled within an organisational context; its identity is not the same thing as the organisational unit or position in which it is allocated.
+5. **Reusable:** one Role definition can be referenced by multiple organisational arrangements and assignments.
+6. **Governable:** Role definitions can be classified, evidenced, reviewed, versioned, admitted and eventually deprecated or retired.
+
+The catalogue records the reusable Role definition. It does not, by itself, constitute an organisation chart, workforce database, job-evaluation scheme, access-control policy or live assignment register.
+
+## 3. Distinguishing Role from related concepts
+
+These concepts are related, but they are not interchangeable.
+
+| Concept | What it represents | How it relates to Role |
 |---|---|---|
-| `domain` | `metadata.domain` / `tags` | Operating-model domain the role is anchored in |
-| `function` | `metadata.function` / `tags` | Naming family (Engineer, Manager, Auditor, …) |
-| `org_unit` | `metadata.org_unit` | Organizational Unit alignment (`<Domain> Unit`) |
-| `seniority_band` / `seniority_level` | `tags seniority:<band>:<level>` | See TAXONOMY.md |
-| `industries` | `metadata.industries[]` | Primary evidence slice (provenance, not membership) |
-| `related_industries` | `metadata.industries[]` (additional) | Cross-industry recurrence evidence |
-| `secondary_skill_id` | second `relationships[]` edge | Secondary SKL → ROL requires edge, unverified |
+| **Role (ROL)** | A defined set of responsibilities and required Skills | The responsibility-bearing construct governed by this catalogue |
+| **Actor (AC)** | A performer, such as a person, team, system or AI agent | An Actor fulfils a Role |
+| **Skill (SKL)** | A competency an Actor possesses or must develop | A Role requires Skills |
+| **Business Capability** | An enterprise's ability to achieve a defined business effect | Roles contribute to the people, accountability and work arrangements through which capabilities are realised |
+| **Business Process** | A structured sequence of work that produces an outcome | Roles may be responsible for, participate in or govern process work |
+| **Procedure** | A more prescriptive account of how work is to be performed, including domain knowledge, methods, controls and decision logic | Roles may hold responsibilities, decision rights and execution duties within procedures |
+| **Organisational Unit** | An organisational grouping or locus of accountability | Provides organisational context in which Roles may be established and fulfilled |
+| **Position** | An authorised organisational allocation or instance of a Role, where the organisation models positions explicitly | Connects a reusable Role definition to a particular organisational establishment; it is not the Role itself |
+| **Outcome** | A result or effect sought or produced by enterprise activity | Role responsibilities contribute to achieving, protecting or assuring outcomes |
+
+### Role, Actor and Position
+
+The distinction is especially important:
+
+- A **Role** describes the responsibilities and required competencies.
+- An **Actor** is the entity that performs or fulfils those responsibilities.
+- A **Position**, where used by an organisation, represents an authorised place or allocation in its organisational establishment to which a Role may be assigned and an Actor appointed.
+
+For example, *Enterprise Architect* is a Role. A named employee or an authorised team fulfilling that responsibility is an Actor. A particular Enterprise Architect position in an organisation's structure is an allocation of that Role. Changes to the incumbent need not change the Role definition.
+
+### Role and Skill
+
+A Skill is not a Role. A Skill describes a competency; a Role combines responsibilities with the competencies required to fulfil them. One Role may require several Skills, and the same Skill may be required by multiple Roles. Skill possession and Role fulfilment are also different assertions: an Actor may possess a Skill without being assigned to a Role that requires it.
+
+### Role and Business Capability
+
+A Business Capability describes what the enterprise is able to accomplish. A Role describes a responsibility-bearing construct that may contribute to the people, accountability and execution arrangements needed to realise that capability. A Role is not a smaller form of Business Capability, and a capability should not be represented as a job or Role.
+
+## 4. First-order relationships in OpenDEAM
+
+The pinned OpenDEAM v0.3.0 model defines two first-order cross-catalogue relationships for Role. Their labels, types and cardinalities are declared in [`dependencies.yaml`](dependencies.yaml).
+
+```mermaid
+flowchart LR
+    SKL["Skill (SKL)"] -->|"required by · dependency\n0..N : 0..N"| ROL["Role (ROL)"]
+    ROL -->|"fulfilled by · realization\n1 : 0..N"| AC["Actor (AC)"]
+
+    classDef focal fill:#e8f2ff,stroke:#2457a7,color:#142b4d,stroke-width:2px
+    classDef related fill:#f4f6f8,stroke:#68778a,color:#253247
+    class ROL focal
+    class SKL,AC related
+```
+
+### SKL → ROL: Skill is required by Role
+
+This dependency expresses the competency requirements of a Role. It provides the semantic basis for connecting Role definitions to the Skills that an eligible Actor needs to possess or develop.
+
+The many-to-many cardinality means a Role can require multiple Skills and a Skill can be required by multiple Roles. It does not assert that every Actor assigned to a Role has already demonstrated every required Skill; that is a separate assessment or assignment concern.
+
+The Skills catalogue owns Skill identities and definitions. This repository references those identities; it does not define or govern Skill records.
+
+### ROL → AC: Role is fulfilled by Actor
+
+This realization relationship connects the reusable Role construct to the Actor or Actors that fulfil it. It is deliberately performer-neutral: the Actor catalogue accommodates human, team, system, AI-agent and hybrid performer types.
+
+The declared cardinality is `1:0..N`. The relationship is part of the model contract; actual assignment records and their lifecycle belong to the relevant consuming or allocation model. The Actors catalogue owns Actor identities and definitions. This repository does not create or govern Actor records.
+
+### Relationship publication and resolution
+
+The dependency declarations currently record both cross-catalogue relationships as `unresolved`. The Skills catalogue and Actors catalogue remain the authorities for their respective identifiers. Cross-reference validation warns while a partner catalogue has no published entity list; it must not be interpreted as proof that a referenced identifier has been resolved.
+
+See [`dependencies.yaml`](dependencies.yaml), [`GOVERNANCE.md`](GOVERNANCE.md) and the partner catalogues for the current coordination state.
+
+## 5. Role in the wider enterprise architecture
+
+The two first-order relationships above are the normative relationships declared for Role by the pinned model. In enterprise architecture, Roles also participate in broader contexts. The following view explains those usage relationships; it is **illustrative and contextual, not an extension of the normative OpenDEAM relationship vocabulary**.
+
+```mermaid
+flowchart TB
+    subgraph ORG["Organisation and accountability"]
+        OU["Organisational Unit"]
+        POS["Position / authorised allocation"]
+        ROL["Role"]
+        ACT["Actor"]
+        OU -. "organisational context" .-> ROL
+        POS -. "allocates" .-> ROL
+        ACT -. "fulfils" .-> ROL
+    end
+
+    subgraph DESIGN["Enterprise design"]
+        CAP["Business Capability"]
+        PROC["Business Process"]
+        SOP["Business Procedure"]
+        OUT["Outcome"]
+    end
+
+    subgraph COMP["Competency"]
+        SKL["Skill"]
+    end
+
+    SKL -->|"required by · normative"| ROL
+    ROL -. "contributes to capability realisation" .-> CAP
+    ROL -. "responsibility / participation" .-> PROC
+    ROL -. "authority / execution responsibility" .-> SOP
+    PROC -. "produces or contributes to" .-> OUT
+    SOP -. "guides controlled execution toward" .-> OUT
+
+    classDef role fill:#e8f2ff,stroke:#2457a7,stroke-width:2px,color:#142b4d
+    class ROL role
+```
+
+This view helps architecture, operations and organisational-design practitioners reason about how responsibility is distributed across the enterprise:
+
+- **Capability design:** identify the roles, responsibilities and competencies needed to establish and sustain a capability.
+- **Process design:** assign responsibility for process ownership, activities, decisions, approvals and operational performance.
+- **Procedure design:** make the authority, knowledge, decision rights, controls and execution responsibilities explicit.
+- **Outcome accountability:** identify which Roles are accountable for achieving, maintaining or assuring intended outcomes.
+- **Organisation design:** place Roles in organisational contexts and establish authorised allocations without embedding incumbent identities in reusable Role definitions.
+
+The exact relationship types, cardinalities and ownership contracts for these adjacent concepts are governed by their respective metamodel definitions and catalogues, not inferred from this illustration.
+
+## 6. Relevance to agentic and human-machine operating models
+
+Role provides a stable responsibility and accountability reference when an enterprise changes how work is performed.
+
+An Actor may be a human, team, software system, AI agent or an authorised hybrid arrangement. This allows an enterprise to distinguish:
+
+- the responsibility that must be discharged;
+- the competency requirements associated with that responsibility;
+- the performer authorised or assigned to fulfil it;
+- the procedure, policy and control constraints governing execution; and
+- the evidence needed to demonstrate that the work was performed appropriately.
+
+For agentic operating environments, this distinction is essential. An AI agent is an Actor, not a Role. An Agent Skill is not automatically equivalent to an enterprise Skill. An Agentic Operating Procedure (AOP) is not a Role definition. A Role can provide the responsibility, authority and accountability context within which an agent is permitted to act, while the applicable agent, skill, procedure, delegation and assurance models define how that execution is configured and governed.
+
+The catalogue therefore supports the design of human-led, automated and agentic operating arrangements without assuming that every Role should or can be delegated to an AI agent.
+
+## 7. Classification and taxonomy
+
+[`TAXONOMY.md`](TAXONOMY.md) defines five mutually exclusive primary classes. A Role has exactly one primary class; additional tags may express cross-cutting characteristics such as technical or governance orientation.
+
+| Primary class | Meaning | Illustrative examples |
+|---|---|---|
+| `leadership` | Sets direction and is accountable for domain outcomes | CTO, Head of Architecture, Domain Owner |
+| `governance` | Constrains, oversees or reviews the shape and conduct of other enterprise entities | Architecture Board Member, Guardrail Owner |
+| `functional` | Delivers a business capability end-to-end | Product Owner, Process Owner, Service Manager |
+| `technical` | Realises technology and data artefacts | Enterprise Architect, Solution Architect, Platform Engineer |
+| `enablement` | Enables and supports others in performing their Roles | Coach, Trainer, Community Lead |
+
+### Seniority and other facets
+
+Seniority is represented as a classification facet, not as a separate primary Role class. The current vocabulary in [`TAXONOMY.md`](TAXONOMY.md) defines six bands:
+
+| Band | Level | General interpretation |
+|---|---:|---|
+| Associate | 1 | Executes defined tasks under supervision while developing domain competence |
+| Professional | 2 | Delivers independently within established practice |
+| Senior | 3 | Handles complex or ambiguous work and reviews others' output |
+| Lead | 4 | Directs a team or practice area and owns team outcomes |
+| Principal | 5 | Sets standards and direction across a domain as a deep specialist |
+| Executive | 6 | Owns domain strategy, investment and organisational design |
+
+Records may also carry domain, function, organisational-unit alignment and industry evidence facets. These facets support discovery, analysis and classification. They do not change Role identity or create new first-order relationship types.
+
+## 8. Catalogue contents and how to use them
+
+The catalogue contains canonical Role records and the supporting research, evidence and governance assets needed to interpret and maintain them.
+
+| Asset | Purpose |
+|---|---|
+| [`CATALOG.yaml`](CATALOG.yaml) | Catalogue envelope, entity counts and index of published Role records |
+| [`entities/v1-alpha/`](entities/v1-alpha/) | Machine-readable Role instances |
+| [`schemas/role.schema.json`](schemas/role.schema.json) | Role record schema vendored from the pinned metamodel |
+| [`metamodel-pointer.yaml`](metamodel-pointer.yaml) | Entity identity, allocation and pinned model reference |
+| [`dependencies.yaml`](dependencies.yaml) | Normative cross-catalogue dependency declarations |
+| [`TAXONOMY.md`](TAXONOMY.md) | Primary Role classes, seniority vocabulary and classification conventions |
+| [`EVIDENCE.md`](EVIDENCE.md) | Evidence sources, ratings, provenance and admission expectations |
+| [`GOVERNANCE.md`](GOVERNANCE.md) | Change control, review responsibilities and acceptance requirements |
+| [`INDUSTRIES.md`](INDUSTRIES.md) and [`industries/`](industries/) | Industry discovery registers and demand lists |
+| [`ingestion/`](ingestion/) | Governed bulk-discovery source data and integrity manifest |
+| [`docs/distinctness-register.md`](docs/distinctness-register.md) | Recorded distinctness assessments |
+| [`change-requests/`](change-requests/) | Formal catalogue change requests and their history |
+| [`contributions/`](contributions/) | Contribution and review queue |
+| [`scripts/`](scripts/) | Validation, cross-reference checks and controlled materialisation tooling |
+
+### Finding and interpreting a Role
+
+1. Start with `CATALOG.yaml` to discover the published entity identifiers and file paths.
+2. Open the corresponding YAML record under `entities/v1-alpha/`.
+3. Read the Role's name, description, lifecycle status, tags and relationships.
+4. Interpret relationship assertions using the pinned schema and [`dependencies.yaml`](dependencies.yaml).
+5. Assess the evidence rating and provenance in the record, using [`EVIDENCE.md`](EVIDENCE.md) for the rating definitions.
+6. Use [`TAXONOMY.md`](TAXONOMY.md) to interpret primary class and seniority facets.
+
+A catalogue entry is a governed reference definition, not proof that an enterprise has established the Role, appointed an Actor, assessed the required Skills or achieved the outcomes associated with it.
+
+## 9. Catalogue scale and coverage
+
+The repository contains two different populations which must not be conflated:
+
+| Measure | Current recorded value | Interpretation |
+|---|---:|---|
+| Published catalogue entities | 1,252 | Entity records indexed in `CATALOG.yaml` |
+| Canonical catalogue entities | 1,252 | Records counted as canonical by the catalogue envelope |
+| Bulk ingestion candidates | 6,000 | Candidate rows in the governed discovery batch; not an additional 6,000 published canonical records |
+| Bulk discovery slices | 12 | Industry slices represented in the 6,000-row batch |
+| Domains per bulk slice | 30 | Discovery domains represented in the batch |
+| Primary taxonomy classes | 5 | Classes defined in `TAXONOMY.md` |
+| Seniority bands | 6 | Levels defined in `TAXONOMY.md` |
+
+These figures describe different stages and dimensions of the catalogue. The 6,000-row ingestion batch is a research and materialisation source; the 1,252 count is the published catalogue index. The taxonomy's batch distribution tables describe the batch population and must not be read as counts of canonical published records.
+
+The industry programme is maintained separately from the bulk batch. Its registers record scope, discovery status, evidence and demand for partner catalogues. Industry occurrence is evidence for recurrence and specialisation boundaries; it does not make an enterprise-general Role an industry-owned entity.
+
+For authoritative current counts, consult `CATALOG.yaml` and the source registers rather than copying metrics into downstream systems.
+
+## 10. Evidence, discovery and canonical admission
+
+The catalogue follows an evidence-led method. Established role taxonomies, job architectures, organisational-design literature and enterprise sources are used as evidence, not copied as templates. A source may corroborate that responsibilities recur; it does not determine the catalogue's naming, boundaries or classification.
+
+[`EVIDENCE.md`](EVIDENCE.md) defines the E0–E5 evidence ladder:
+
+| Rating | Meaning |
+|---|---|
+| E0 | Invented or single-source; not admissible |
+| E1 | Identified in one source class; candidate only |
+| E2 | Recurs across two independent source classes |
+| E3 | Enterprise generality argued across industries or sectors |
+| E4 | Distinctness argued against duplicates and near-duplicates |
+| E5 | Reviewed and admitted as canonical |
+
+The evidence rating and provenance for an individual Role are recorded on its entity record. The distinctness register records the relevant comparison arguments, and formal admission is recorded through the change-request history.
+
+### Industry discovery
+
+The industry discovery programme tests whether responsibilities recur across different enterprise contexts and helps identify genuine specialisation boundaries. It also produces demand signals for related catalogues, particularly Skills.
+
+Industry is an evidence facet, not a first-order membership boundary. A Role is included because its responsibility is sufficiently general and distinct for the enterprise reference model, not merely because a particular industry uses a similar job title.
+
+See [`INDUSTRIES.md`](INDUSTRIES.md) and the associated industry registers for current discovery scope and status.
+
+## 11. Governance, lifecycle and quality controls
+
+This repository governs Role catalogue content and its evidence and classification method. It does not own the underlying OpenDEAM semantic contract.
+
+| Concern | Authority |
+|---|---|
+| Role entity and relationship semantics, record structure and relationship vocabulary | [`dea-metamodel`](https://github.com/technehub-labs/dea-metamodel) |
+| Layer and building-block allocation, lifecycle vocabulary and root-model alignment | [`dea-architecture-framework`](https://github.com/technehub-labs/dea-architecture-framework) |
+| Skill identities and definitions | [`dea-catalog-skills`](https://github.com/technehub-labs/dea-catalog-skills) |
+| Actor identities and definitions | [`dea-catalog-actors`](https://github.com/technehub-labs/dea-catalog-actors) |
+| Role instances, taxonomy, evidence and catalogue admission | This repository |
+
+Changes to catalogue method, taxonomy, canonical admissions and removals follow the `CR-DEA-ROL` process in [`GOVERNANCE.md`](GOVERNANCE.md). Role records are validated against the vendored schema. The metamodel pointer is generated from the root-model fan-out and must not be hand-edited. Vendored schema changes require reconciliation with the metamodel through a governed change.
+
+The repository's CI includes entity validation, allocation validation, ingestion integrity and cross-catalogue reference checks. A passing schema check establishes structural conformance; it does not by itself establish semantic quality, evidence sufficiency or cross-catalogue resolution.
+
+### Lifecycle and publication status
+
+The catalogue envelope currently reports `active` and 1,252 canonical entities. The metamodel pointer currently reports `proposed` for the catalogue status. This is a repository metadata inconsistency, not a status that this README resolves or overrides. The lifecycle authority remains the pinned root model and the governed repository records. Reconciliation requires a separate change.
+
+Similarly, cross-catalogue dependencies are explicitly recorded as unresolved in `dependencies.yaml`. The README reports that state rather than implying that all references are already resolved.
+
+## 12. Consuming this catalogue
+
+The catalogue is intended for reuse by people, architecture methods, data pipelines and software tools.
+
+| Consumer | Typical use |
+|---|---|
+| Enterprise architecture | Relate organisational responsibility to capabilities, processes, information systems and operating-model design |
+| Organisation and workforce design | Establish reusable Role definitions, distinguish Roles from positions and identify competency requirements |
+| HR and talent practices | Support role architecture, competency planning, learning pathways and workforce analysis |
+| Process and procedure engineering | Assign ownership, execution, review, approval and control responsibilities |
+| Risk, compliance and assurance | Clarify responsibility boundaries, oversight and segregation-of-duties design |
+| Solution and platform architecture | Identify human, system and agent responsibilities around services and system functions |
+| Agentic operating-model design | Establish responsibility and authority context for delegated work, while using the appropriate Actor, agent, skill, procedure and assurance models |
+| Data and AI engineering | Ingest stable identifiers and structured Role records for graph, search, analytics and reasoning applications |
+
+Consumers should reference stable entity identifiers rather than rely on display names as keys. They should retain version, lifecycle, evidence and provenance context where those fields affect the consuming use case. Cross-catalogue references should be treated according to their declared verification status.
+
+## 13. Contributing and proposing Roles
+
+New Role proposals must follow the evidence and governance method. A plausible job title or a single source is not sufficient for canonical admission.
+
+A contribution should:
+
+1. State the responsibility and accountability that make the Role distinct.
+2. Explain why the concept is a Role rather than an Actor, Skill, Capability, Process, Position or organisational unit.
+3. Identify independent evidence sources and the recurrence argument.
+4. Establish enterprise generality or explain why the Role is intentionally specialised.
+5. Assess distinctness against existing catalogue entries and adjacent responsibilities.
+6. Propose the primary taxonomy class and relevant facets.
+7. Identify required Skill references and, when available, Actor relationships without inventing partner-catalogue identifiers.
+8. Provide provenance and the applicable evidence rating.
+9. Pass schema, allocation, catalogue and cross-reference validation.
+10. Record the admission and review outcomes through the formal change-request process.
+
+Start with [`GOVERNANCE.md`](GOVERNANCE.md), [`EVIDENCE.md`](EVIDENCE.md), [`TAXONOMY.md`](TAXONOMY.md) and the [change-request index](change-requests/README.md).
+
+## 14. Repository structure
+
+```text
+dea-catalog-roles/
+├── CATALOG.yaml
+├── metamodel-pointer.yaml
+├── dependencies.yaml
+├── schemas/
+│   └── role.schema.json
+├── entities/
+│   └── v1-alpha/
+├── TAXONOMY.md
+├── EVIDENCE.md
+├── GOVERNANCE.md
+├── INDUSTRIES.md
+├── industries/
+├── ingestion/
+├── docs/
+│   └── distinctness-register.md
+├── change-requests/
+├── contributions/
+├── scripts/
+└── .github/
+    └── workflows/
+```
+
+The tree is a navigational summary, not an exhaustive inventory of every workflow, register or supporting file.
+
+## 15. Related repositories and references
+
+### Normative model and architecture
+
+- [DEA Metamodel](https://github.com/technehub-labs/dea-metamodel) — entity definitions, relationship contracts, schemas and semantic vocabulary.
+- [DEA Architecture Framework](https://github.com/technehub-labs/dea-architecture-framework) — OpenDEAM root model, layer and building-block allocation, lifecycle and model governance.
+- [OpenDEA Metamodel Explorer](https://technehub-labs.github.io/metamodel/?entity=ROL) — inspect the Role entity in the model.
+
+### Related entity catalogues
+
+- [Skills Catalogue](https://github.com/technehub-labs/dea-catalog-skills) — competency definitions required by Roles.
+- [Actors Catalogue](https://github.com/technehub-labs/dea-catalog-actors) — performers that fulfil Roles.
+- [Business Capabilities Catalogue](https://github.com/technehub-labs/dea-catalog-business-capabilities) — enterprise abilities to which Roles contribute.
+- [Processes Catalogue](https://github.com/technehub-labs/dea-catalog-processes) — enterprise work and process context in which Roles participate.
+
+### Repository governance
+
+- [Change Requests](change-requests/README.md)
+- [Governance](GOVERNANCE.md)
+- [Evidence method](EVIDENCE.md)
+- [Role taxonomy](TAXONOMY.md)
+- [Industry discovery](INDUSTRIES.md)
+- [Cross-catalogue dependencies](dependencies.yaml)
+
+---
 
 ## License
 
-Apache 2.0 — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
