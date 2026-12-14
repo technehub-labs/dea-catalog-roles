@@ -25,7 +25,7 @@ The receiver checks out the root repository's exact event commit and invokes its
 
 Only metamodel-pointer.yaml is included in the generated pull request. Existing catalogue-owned fields are preserved by the canonical projector. The workflow does not write directly to the default branch.
 
-The event's OpenDEAM root-model version is an allocation-source pin. It is not the OpenDEA metamodel release version. This receiver does not update CATALOG.yaml or its catalogue.met... release metadata. Those remain under the catalogue's own release/generation process.
+The event's OpenDEAM root-model version is an allocation-source pin. It is not the OpenDEA metamodel release version. This receiver does not update CATALOG.yaml or its catalog.metamodel_version field. That field records the OpenDEA metamodel release (currently governed separately from the OpenDEAM root-model version) and remains under the catalogue's own release/generation process.
 
 ## 4. Idempotency and retry
 
