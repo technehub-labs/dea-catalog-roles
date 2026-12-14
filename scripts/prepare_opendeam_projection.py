@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
 """Validate a root-model allocation event and render this catalogue's pointer."""
 from __future__ import annotations
-import argparse, hashlib, json, re, subprocess, sys
+import argparse, hashlib, json, os, re, subprocess, sys
 from pathlib import Path
 from typing import Any
 import yaml
 
-CATALOG_REPO = "technehub-labs/dea-catalog-roles"
 EVENT_TYPE = "opendeam-allocation-projection"
 
 class EventError(ValueError):
     """Raised when a repository-dispatch event is invalid or misdirected."""
 
+def _normalise_repository(repository: str) -> str:
+    value = repository.strip().removesuffix(".git")
+    if "/" not in value:
+        value = f"technehub-labs/{value}"
+    parts = value.split("/")
+    if len(parts) != 2 or not all(parts):
+        raise EventError(f"invalid repository name: {repository!r}")
+    return value.lower()
+
+
 def _expected_entity_ids(model: dict[str, Any], repository: str) -> list[str]:
     entities = model.get("allocation", {}).get("entities")
     if not isinstance(entities, list):
         raise EventError("root model must contain allocation.entities")
-    slug = repository.rsplit("/", 1)[-1]
+    target = _normalise_repository(repository)
     selected = [
         entry.get("entity_id") for entry in entities
         if isinstance(entry, dict)
-        and str(entry.get("catalog_repo", "")).rstrip("/").split("/")[-1].removesuffix(".git") == slug
+        and entry.get("catalog_repo") is not None
+        and _normalise_repository(str(entry.get("catalog_repo"))) == target
     ]
     if not selected or any(not isinstance(item, str) or not item for item in selected):
         raise EventError(f"root model has no valid allocation for {repository}")
@@ -38,7 +48,7 @@ def validate_event(event: dict[str, Any], *, repository: str,
     missing = [key for key in required if key not in payload]
     if missing:
         raise EventError(f"event payload is missing required fields: {', '.join(missing)}")
-    if payload["target_repository"] != repository or repository != CATALOG_REPO:
+    if _normalise_repository(str(payload["target_repository"])) != _normalise_repository(repository):
         raise EventError(f"event target {payload['target_repository']!r} does not match {repository!r}")
     version = str(model.get("model", {}).get("version", "")).strip()
     if not version or payload["root_model_version"] != version:
@@ -61,18 +71,18 @@ def validate_event(event: dict[str, Any], *, repository: str,
         raise EventError("event_id does not match the canonical SHA-256 event payload")
     return payload
 
-def prepare_projection(event_file: Path, model_file: Path, checkout: Path, pointer_file: Path) -> bool:
+def prepare_projection(event_file: Path, model_file: Path, checkout: Path, pointer_file: Path, repository: str) -> bool:
     event = json.loads(event_file.read_text(encoding="utf-8"))
     model = yaml.safe_load(model_file.read_text(encoding="utf-8"))
     sha = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip()
-    payload = validate_event(event, repository=CATALOG_REPO, model=model, checked_out_sha=sha)
+    payload = validate_event(event, repository=repository, model=model, checked_out_sha=sha)
     version_file = checkout / "VERSION"
     if version_file.is_file() and version_file.read_text(encoding="utf-8").strip() != str(model["model"]["version"]):
         raise EventError("checked-out root model VERSION does not match model.version")
     sys.path.insert(0, str(checkout / "scripts"))
     from project_catalogue_allocation import project_pointer, render_pointer
     pointer = yaml.safe_load(pointer_file.read_text(encoding="utf-8"))
-    projected = project_pointer(model, pointer, CATALOG_REPO)
+    projected = project_pointer(model, pointer, repository)
     rendered = render_pointer(projected, str(model["model"]["version"]))
     if rendered == pointer_file.read_text(encoding="utf-8"):
         print(f"UNCHANGED: {pointer_file} already reflects {payload['root_model_ref']}")
@@ -87,9 +97,12 @@ def main() -> int:
     parser.add_argument("--model-file", type=Path, default=Path(".opendeam/model/opendeam-model.yaml"))
     parser.add_argument("--root-checkout", type=Path, default=Path(".opendeam"))
     parser.add_argument("--pointer-file", type=Path, default=Path("metamodel-pointer.yaml"))
+    parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY"), help="Exact owner/repository for this catalogue")
     args = parser.parse_args()
+    if not args.repository:
+        parser.error("--repository is required (or set GITHUB_REPOSITORY)")
     try:
-        prepare_projection(args.event_file, args.model_file, args.root_checkout, args.pointer_file)
+        prepare_projection(args.event_file, args.model_file, args.root_checkout, args.pointer_file, args.repository)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

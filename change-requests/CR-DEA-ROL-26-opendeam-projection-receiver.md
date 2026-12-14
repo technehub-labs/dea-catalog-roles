@@ -10,7 +10,7 @@ Install the agreed receiver in the Role catalogue so a published OpenDEAM alloca
 ## 2. Event and source verification
 
 The receiver accepts only the opendeam-allocation-projection repository-dispatch event. Before projection it verifies:
-- the target repository is exactly technehub-labs/dea-catalog-roles;
+- the target repository is exactly the receiving catalogue repository (`GITHUB_REPOSITORY`);
 - the checked-out source commit equals root_model_commit_sha;
 - the source model version, VERSION file and event semantic version agree;
 - the event tag is the vX.Y.Z representation of that model version;
@@ -21,7 +21,7 @@ Invalid, stale, incomplete or misdirected events fail closed.
 
 ## 3. Projection and pull-request boundary
 
-The receiver checks out the root repository's exact event commit and invokes its canonical scripts/project_catalogue_allocation.py implementation through scripts/prepare_opendeam_projection.py. It does not duplicate the projection algorithm.
+The receiver is repository-generic: it derives its target identity from `GITHUB_REPOSITORY`, normalises short root-model catalogue slugs to the `technehub-labs` owner, and compares full owner/repository identities rather than repository slugs alone. The receiver checks out the root repository's exact event commit and invokes its canonical scripts/project_catalogue_allocation.py implementation through scripts/prepare_opendeam_projection.py. It does not duplicate the projection algorithm.
 
 Only metamodel-pointer.yaml is included in the generated pull request. Existing catalogue-owned fields are preserved by the canonical projector. The workflow does not write directly to the default branch.
 
