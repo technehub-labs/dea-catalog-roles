@@ -3,6 +3,7 @@
 This directory tracks formal change requests (CRs) for `technehub-labs/dea-catalog-roles`, per the `CR-DEA-ROL` series defined in [`GOVERNANCE.md`](../GOVERNANCE.md) §2.
 
 | CR | Title | Status | Notes |
+| [CR-DEA-ROL-26](CR-DEA-ROL-26-opendeam-projection-receiver.md) | OpenDEAM Allocation Projection Receiver | Proposed (this PR) | Installs the root-model release event receiver, validates source commit/version/target/entity set/event identity, invokes the canonical root projector, and opens a PR containing only the generated allocation pointer. Does not update catalogue-owned OpenDEA metamodel release metadata or the validator pin. |
 |---|---|---|---|
 | [CR-DEA-ROL-01](CR-DEA-ROL-01-catalog-method-baseline.md) | Catalog Method and Governance Baseline | Merged (PR #2) | Establishes GOVERNANCE.md (change control, review roles, acceptance) and EVIDENCE.md (source classes, E0–E5 ratings, provenance), and the CR-DEA-ROL series conventions. Precedent: dea-catalog-business-capabilities CR-DEA-BC-01. |
 | [CR-DEA-ROL-02](CR-DEA-ROL-02-first-canonical-admission.md) | First Canonical Admission — Regulatory Compliance Manager | Merged (PR #8) | Admits `roles:role-regulatory-compliance-manager` as the catalog's first canonical role (E5): lifecycle proposed → active, version 0.1.0 → 0.2.0, evidence ladder recorded on the instance. Adds `docs/distinctness-register.md` (E4 sweep: compliance/assurance, finance, data clusters). Four-industry recurrence (telecom, banking, health, public-sector). |
