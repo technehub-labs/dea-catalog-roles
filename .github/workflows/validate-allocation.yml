@@ -8,7 +8,7 @@ on:
 
 jobs:
   allocation:
-    uses: technehub-labs/dea-architecture-framework/.github/workflows/validate-against-model.yml@v0.3.0
+    uses: technehub-labs/dea-architecture-framework/.github/workflows/validate-against-model.yml@6c527202c9ca6165fab82eb5520d85b4c0b784d5
     with:
-      model_ref: v0.3.0
+      model_ref: v0.9.3
       pointer_file: metamodel-pointer.yaml
