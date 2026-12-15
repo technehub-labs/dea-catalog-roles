@@ -183,11 +183,11 @@ For an Enterprise Architect, the Role definition establishes architecture respon
 
 ### Relationship publication and resolution
 
-The relationship declarations in [`dependencies.yaml`](dependencies.yaml) describe the catalogue's cross-repository contracts. The manifest currently records the Skill and Actor dependencies as `unresolved`. This status should be read as the manifest's current resolution state, not as a claim that the partner repositories contain no records.
+The relationship declarations in [`dependencies.yaml`](dependencies.yaml) describe the catalogue's cross-repository contracts. The manifest currently records the Skill and Actor dependencies as `unresolved`. This is a relationship-resolution state, not a statement that the partner catalogues lack entity records. Both partner catalogues publish canonical identities: the Actors catalogue currently indexes nine Actor records, and the Skills catalogue publishes its own canonical Skill identities.
 
-The Actors catalogue now publishes nine canonical Actor records in its [catalogue index](https://github.com/technehub-labs/dea-catalog-actors/blob/main/CATALOG.yaml). The dependency manifest has not yet been reconciled to that publication state. A published Actor identifier is available for reference, but a Role-to-Actor fulfilment assertion still needs to be explicitly recorded and validated before the catalogue can claim a resolved assignment relationship.
+For Skills, resolution requires the Role catalogue's referenced Skill identifiers to be reconciled against the Skills catalogue and validated as a complete cross-catalogue contract. For Actors, publication makes stable performer identities available, but it does not create an assignment. A Role-to-Actor fulfilment relationship is resolved only when the canonical Actor → Role `dea:fulfills` assertion is explicitly recorded with its required temporal context and provenance, then validated. The manifest status must not be changed merely because partner records exist.
 
-The Skills catalogue remains the authority for Skill identities and definitions. Cross-catalogue validation and the dependency manifest, rather than prose or a diagram, determine whether each referenced identifier and relationship instance is resolved.
+The Skills catalogue remains authoritative for Skill identities and definitions; the Actors catalogue remains authoritative for Actor identities and definitions. Cross-catalogue validation and governed relationship instances, rather than prose or a diagram, determine whether each dependency is resolved.
 
 See [`dependencies.yaml`](dependencies.yaml), [`GOVERNANCE.md`](GOVERNANCE.md) and the partner catalogues for the current coordination state.
 

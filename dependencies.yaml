@@ -1,5 +1,6 @@
-# Dependencies — Role (ROL)
-# Cross-catalog edges defined by the OpenDEAM v0.3.0 model.
+# Cross-catalogue relationship declarations — Role (ROL).
+# Normative relationship semantics: OpenDEA metamodel 1.0.0.
+# Catalogue compatibility metadata (CATALOG.yaml): v0.3.0.
 
 model_relationships:
   - from_entity: dea:entity-skill
@@ -12,8 +13,10 @@ model_relationships:
     catalog: technehub-labs/dea-catalog-skills
     status: unresolved
     note: >-
-      skills: ids referenced from role instances must exist in the skills
-      catalog once it publishes its entity list.
+      The Skills catalogue publishes canonical Skill identities. The unresolved
+      status means the Role catalogue's referenced Skill identities have not
+      yet been reconciled and validated as a complete cross-catalogue contract;
+      it does not mean the partner catalogue is empty.
 
   - from_entity: dea:entity-role
     from_alias: ROL
@@ -25,5 +28,8 @@ model_relationships:
     catalog: technehub-labs/dea-catalog-actors
     status: unresolved
     note: >-
-      ROL -> AC instances are deferred until dea-catalog-actors publishes
-      actor entities; roles must exist first (1:0..N).
+      The Actors catalogue publishes canonical Actor identities. The unresolved
+      status means no validated Actor-to-Role fulfilment assertions have been
+      admitted and reconciled as a cross-catalogue relationship set. Actor
+      publication alone does not establish assignment. The upstream Role ->
+      Actor inverse view retains cardinality 1:0..N.
