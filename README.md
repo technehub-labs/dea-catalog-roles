@@ -3,13 +3,13 @@
 > A governed, evidence-led reference catalogue of enterprise Roles: the responsibilities, accountabilities and required competencies that connect an organisation's operating model to the people, teams, systems and AI agents that perform its work.
 
 [![OpenDEAM entity](https://img.shields.io/badge/OpenDEAM-ROL-2457A7)](https://technehub-labs.github.io/metamodel/?entity=ROL)
-[![Metamodel](https://img.shields.io/badge/metamodel-v0.3.0-64748b)](https://github.com/technehub-labs/dea-metamodel)
+[![OpenDEA schema](https://img.shields.io/badge/schema%20metamodel-1.0.0-64748b)](https://github.com/technehub-labs/dea-metamodel)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **Repository:** `technehub-labs/dea-catalog-roles`  
 **Entity:** Role (`ROL`) · `dea:entity-role`  
 **OpenDEAM allocation:** L3 · `L3-people-skills-culture`  
-**Model reference:** OpenDEAM v0.3.0 (ADR-0003)  
+**Root-model allocation pin:** OpenDEAM v0.9.3  \n**Metamodel compatibility metadata:** `^0.3.0` in `metamodel-pointer.yaml`  \n**Vendored schema metamodel version:** `1.0.0`  
 **Catalogue record:** `CATALOG.yaml`  
 **Normative entity contract:** [Role schema](schemas/role.schema.json)
 
@@ -55,6 +55,14 @@ This definition has several implications:
 
 The catalogue records the reusable Role definition. It does not, by itself, constitute an organisation chart, workforce database, job-evaluation scheme, access-control policy or live assignment register.
 
+### Placement in the OpenDEA metamodel
+
+Role is a normative profile entity in the metamodel registry, allocated to Layer L3 and placed in the OpenDEAM `L3-people-skills-culture` building block. It is not a person, team, job title or position. It is the responsibility-bearing construct that defines what must be discharged and which Skills are required.
+
+The adjacent Actor entity is also in L3, but is allocated to `L3-work-organization`. Actor represents the performer; Role represents the responsibilities and required competencies that the performer fulfils. This is a cross-building-block relationship within the same metamodel layer, not a reason to merge the two concepts.
+
+The root-model allocation pin (`v0.9.3`), the pointer's compatibility metadata (`^0.3.0`) and the vendored schema's `metamodel_version` (`1.0.0`) are separate version fields. They must not be treated as interchangeable release numbers.
+
 ## 3. Distinguishing Role from related concepts
 
 These concepts are related, but they are not interchangeable.
@@ -89,38 +97,83 @@ A Skill is not a Role. A Skill describes a competency; a Role combines responsib
 
 A Business Capability describes what the enterprise is able to accomplish. A Role describes a responsibility-bearing construct that may contribute to the people, accountability and execution arrangements needed to realise that capability. A Role is not a smaller form of Business Capability, and a capability should not be represented as a job or Role.
 
-## 4. First-order relationships in OpenDEAM
+## 4. Metamodel placement and immediate relationships
 
-The pinned OpenDEAM v0.3.0 model defines two first-order cross-catalogue relationships for Role. Their labels, types and cardinalities are declared in [`dependencies.yaml`](dependencies.yaml).
+Role is a **normative profile entity** in the OpenDEA metamodel, allocated to **Layer L3**. In the OpenDEAM root model it is placed in the `L3-people-skills-culture` building block. Actor is also an L3 entity, but it belongs to `L3-work-organization`. The distinction is intentional: the Role describes the responsibility and competency requirements; the Actor is the performer that may fulfil it.
+
+Role's immediate metamodel neighbours are Skill and Actor. The core relationship registry also permits Role to participate directly in execution relationships with Business Process, Business Function, Behavior and Orchestration. The diagram separates the two first-order catalogue relationships from those execution relationships.
 
 ```mermaid
 flowchart LR
-    SKL["Skill (SKL)"] -->|"required by · dependency\n0..N : 0..N"| ROL["Role (ROL)"]
-    ROL -->|"fulfilled by · realization\n1 : 0..N"| AC["Actor (AC)"]
+    SKL["Skill (SKL)<br/>L3 · People, Skills & Culture"]
+    ROL["Role (ROL)<br/>L3 · People, Skills & Culture"]
+    ACT["Actor (AC)<br/>L3 · Work Organization"]
+    BP["Business Process"]
+    BF["Business Function"]
+    BH["Behavior / Orchestration"]
+
+    SKL -->|"required by<br/>dependency · 0..N : 0..N"| ROL
+    ROL -->|"fulfilled by<br/>realization · 1 : 0..N"| ACT
+    ROL -->|"performs<br/>execution relationship"| BP
+    ROL -->|"performs<br/>execution relationship"| BF
+    ROL -->|"performs<br/>execution relationship"| BH
 
     classDef focal fill:#e8f2ff,stroke:#2457a7,color:#142b4d,stroke-width:2px
-    classDef related fill:#f4f6f8,stroke:#68778a,color:#253247
+    classDef adjacent fill:#f4f6f8,stroke:#68778a,color:#253247
     class ROL focal
-    class SKL,AC related
+    class SKL,ACT,BP,BF,BH adjacent
 ```
+
+| Adjacent entity | Relationship | Direction and declaration | Interpretation |
+|---|---|---|---|
+| **Skill (SKL)** | Required by Role | Skill → Role · dependency · `0..N : 0..N` | A Role may require multiple Skills, and a Skill may be required by multiple Roles. The inverse direction is Role `requires` Skill. |
+| **Actor (AC)** | Role fulfilled by Actor | Role → Actor · realization · `1 : 0..N` | A Role may be fulfilled by one or more Actors. The metamodel registry expresses the inverse view as Actor `fulfills` Role. |
+| **Business Process (BP)** | Performs | Role → Business Process | A Role may be associated with execution of a process. This is distinct from the Actor who fulfils the Role. |
+| **Business Function / Behavior / Orchestration** | Performs | Role → the relevant execution entity | The core relationship registry allows Role to participate in these execution contexts; a specific instance must be asserted and governed rather than inferred from the Role definition. |
+
+The `required by` and `fulfilled by` labels and cardinalities are declared in the OpenDEAM root-model relationship set. In the normative OpenDEA relationship registry, the Role-to-Skill direction is represented by `dea:requires` (Role → Skill), and the Actor-to-Role direction by `dea:fulfills` (Actor → Role), with inverse `dea:fulfilled-by`. The two views describe the same edges from opposite ends; they must not be counted as separate relationships.
 
 ### SKL → ROL: Skill is required by Role
 
-This dependency expresses the competency requirements of a Role. It provides the semantic basis for connecting Role definitions to the Skills that an eligible Actor needs to possess or develop.
+This dependency expresses the competency requirements of a Role. It connects the Role definition to the Skills an eligible performer needs to possess or develop.
 
-The many-to-many cardinality means a Role can require multiple Skills and a Skill can be required by multiple Roles. It does not assert that every Actor assigned to a Role has already demonstrated every required Skill; that is a separate assessment or assignment concern.
+The many-to-many cardinality means a Role can require multiple Skills and a Skill can be required by multiple Roles. It does not assert that an Actor fulfilling the Role has already demonstrated every required Skill. Skill possession, proficiency and assessment are separate assertions that require their own evidence and governance.
 
 The Skills catalogue owns Skill identities and definitions. This repository references those identities; it does not define or govern Skill records.
 
 ### ROL → AC: Role is fulfilled by Actor
 
-This realization relationship connects the reusable Role construct to the Actor or Actors that fulfil it. It is deliberately performer-neutral: the Actor catalogue accommodates human, team, system, AI-agent and hybrid performer types.
+This realization relationship connects the reusable Role construct to the Actor or Actors that fulfil it. It is performer-neutral: the Actor catalogue accommodates human, team, system, AI-agent and hybrid performer types.
 
-The declared cardinality is `1:0..N`. The relationship is part of the model contract; actual assignment records and their lifecycle belong to the relevant consuming or allocation model. The Actors catalogue owns Actor identities and definitions. This repository does not create or govern Actor records.
+A Role definition can exist before an Actor is assigned to it, and the same Role may be fulfilled by different Actors in different organisational contexts or periods. A Role record does not, by itself, establish a live appointment or assignment. The Actors catalogue owns Actor identities and definitions; this repository does not create or govern Actor records.
+
+### Role and execution
+
+Role is not itself a process, and it is not the performer. The `performs` relationship provides a way to describe a Role's participation in process, function or behaviour execution. Where an Actor fulfils that Role, the model can distinguish the responsibility-bearing context from the party actually performing the work.
+
+For example, an Enterprise Architect Role may participate in an architecture governance process. A named employee Actor may fulfil that Role and perform the relevant process work. The example does not assert that the catalogue currently contains a live fulfilment assignment or process relationship.
+
+### Worked example: Enterprise Architect
+
+The catalogue contains an [Enterprise Architect Role](entities/v1-alpha/e/roles:role-enterprise-architect/roles:role-enterprise-architect.yaml). Its record describes enterprise-wide architecture coherence and includes a proposed `requires` relationship to `skills:skill-enterprise-architecture`.
+
+This illustrates the semantic chain:
+
+1. **Role definition:** Enterprise Architect describes a responsibility-bearing construct.
+2. **Skill requirement:** the Role requires enterprise-architecture competency. The Role does not own or redefine the Skill.
+3. **Actor fulfilment:** an eligible human, team or other Actor may fulfil the Role in an organisational context. The fulfilment must be asserted separately.
+4. **Process execution:** the Role may participate in architecture governance work; an Actor performs the process.
+5. **Evidence and governance:** the catalogue's evidence rating supports confidence in the Role definition; it is not evidence that a particular Actor has been appointed or has demonstrated the required Skill.
+
+The example makes the distinction explicit: **the Role says what responsibility is to be discharged; the Actor says who or what fulfils it; the Skill says what competency is required.**
 
 ### Relationship publication and resolution
 
-The dependency declarations currently record both cross-catalogue relationships as `unresolved`. The Skills catalogue and Actors catalogue remain the authorities for their respective identifiers. Cross-reference validation warns while a partner catalogue has no published entity list; it must not be interpreted as proof that a referenced identifier has been resolved.
+The relationship declarations in [`dependencies.yaml`](dependencies.yaml) describe the catalogue's cross-repository contracts. The manifest currently records the Skill and Actor dependencies as `unresolved`. This status should be read as the manifest's current resolution state, not as a claim that the partner repositories contain no records.
+
+The Actors catalogue now publishes nine canonical Actor records in its [catalogue index](https://github.com/technehub-labs/dea-catalog-actors/blob/main/CATALOG.yaml). The dependency manifest has not yet been reconciled to that publication state. A published Actor identifier is available for reference, but a Role-to-Actor fulfilment assertion still needs to be explicitly recorded and validated before the catalogue can claim a resolved assignment relationship.
+
+The Skills catalogue remains the authority for Skill identities and definitions. Cross-catalogue validation and the dependency manifest, rather than prose or a diagram, determine whether each referenced identifier and relationship instance is resolved.
 
 See [`dependencies.yaml`](dependencies.yaml), [`GOVERNANCE.md`](GOVERNANCE.md) and the partner catalogues for the current coordination state.
 
