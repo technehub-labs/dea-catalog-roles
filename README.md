@@ -9,7 +9,9 @@
 **Repository:** `technehub-labs/dea-catalog-roles`  
 **Entity:** Role (`ROL`) · `dea:entity-role`  
 **OpenDEAM allocation:** L3 · `L3-people-skills-culture`  
-**Root-model allocation pin:** OpenDEAM v0.9.3  \n**Metamodel compatibility metadata:** `^0.3.0` in `metamodel-pointer.yaml`  \n**Vendored schema metamodel version:** `1.0.0`  
+**Root-model allocation pin:** OpenDEAM v0.9.3  
+**Metamodel compatibility metadata:** `^0.3.0` in `metamodel-pointer.yaml`  
+**Vendored schema metamodel version:** `1.0.0`  
 **Catalogue record:** `CATALOG.yaml`  
 **Normative entity contract:** [Role schema](schemas/role.schema.json)
 
@@ -97,7 +99,7 @@ A Skill is not a Role. A Skill describes a competency; a Role combines responsib
 
 A Business Capability describes what the enterprise is able to accomplish. A Role describes a responsibility-bearing construct that may contribute to the people, accountability and execution arrangements needed to realise that capability. A Role is not a smaller form of Business Capability, and a capability should not be represented as a job or Role.
 
-## 4. Metamodel placement and immediate relationships
+## 4. Immediate relationships in the metamodel
 
 Role is a **normative profile entity** in the OpenDEA metamodel, allocated to **Layer L3**. In the OpenDEAM root model it is placed in the `L3-people-skills-culture` building block. Actor is also an L3 entity, but it belongs to `L3-work-organization`. The distinction is intentional: the Role describes the responsibility and competency requirements; the Actor is the performer that may fulfil it.
 
