@@ -10,7 +10,7 @@
 **Entity:** Role (`ROL`) · `dea:entity-role`  
 **OpenDEAM allocation:** L3 · `L3-people-skills-culture`  
 **Root-model allocation pin:** OpenDEAM v0.9.3  
-**Metamodel compatibility metadata:** `^0.3.0` in `metamodel-pointer.yaml`  
+**Catalogue compatibility metadata:** `v0.3.0` in `CATALOG.yaml`  
 **Vendored schema metamodel version:** `1.0.0`  
 **Catalogue record:** `CATALOG.yaml`  
 **Normative entity contract:** [Role schema](schemas/role.schema.json)
@@ -63,7 +63,7 @@ Role is a normative profile entity in the metamodel registry, allocated to Layer
 
 The adjacent Actor entity is also in L3, but is allocated to `L3-work-organization`. Actor represents the performer; Role represents the responsibilities and required competencies that the performer fulfils. This is a cross-building-block relationship within the same metamodel layer, not a reason to merge the two concepts.
 
-The root-model allocation pin (`v0.9.3`), the pointer's compatibility metadata (`^0.3.0`) and the vendored schema's `metamodel_version` (`1.0.0`) are separate version fields. They must not be treated as interchangeable release numbers.
+The root-model allocation pin (`v0.9.3`), the catalogue's compatibility metadata (`v0.3.0` in `CATALOG.yaml`) and the vendored schema's normative `metamodel_version` (`1.0.0`) are separate version fields. They must not be treated as interchangeable release numbers. The current `metamodel-pointer.yaml` carries the generated allocation and lifecycle projection; it does not contain the catalogue compatibility field.
 
 ## 3. Distinguishing Role from related concepts
 
@@ -168,6 +168,18 @@ This illustrates the semantic chain:
 5. **Evidence and governance:** the catalogue's evidence rating supports confidence in the Role definition; it is not evidence that a particular Actor has been appointed or has demonstrated the required Skill.
 
 The example makes the distinction explicit: **the Role says what responsibility is to be discharged; the Actor says who or what fulfils it; the Skill says what competency is required.**
+
+### From a Role definition to downstream architecture artefacts
+
+A Role record is the reusable definition, not the operational assignment or execution record. A governed implementation separates these stages:
+
+1. **Define the responsibility:** publish the Role identity and definition in this catalogue, including its classification, lifecycle, evidence and version.
+2. **Declare competency requirements:** use `dea:requires` from Role to Skill. Skill identifiers resolve against the Skills catalogue; this repository does not duplicate Skill definitions.
+3. **Establish fulfilment:** when a performer is assigned, assert canonical `dea:fulfills` from Actor to Role. The relationship is temporal and provenance-required; `dea:fulfilled-by` is its inverse view. The Actor identity resolves against the Actors catalogue.
+4. **Formalise work and accountability:** downstream capability, process, procedure, control and service artefacts reference the Role where their own schemas and relationship contracts permit. The Role provides the responsibility context; the Actor remains the performer.
+5. **Record execution and assurance:** execution is represented separately (for example, Actor or Role `dea:performs` a Business Process). Measurements may target Actor or Role through `dea:measures-subject`; they do not replace assignment, execution or evidence records.
+
+For an Enterprise Architect, the Role definition establishes architecture responsibilities and required Skills. An Actor fulfils that Role for a governed period and within the Role's organisational context. Architecture governance processes and procedures then reference the Role for responsibility and decision context, while execution records identify the Actor and the work performed. Measurements can assess the Role or Actor against defined Metrics. This makes the catalogue definition usable in downstream architecture artefacts without turning the Role record into a live workforce or execution system.
 
 ### Relationship publication and resolution
 
