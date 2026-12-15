@@ -3,6 +3,7 @@
 This directory tracks formal change requests (CRs) for `technehub-labs/dea-catalog-roles`, per the `CR-DEA-ROL` series defined in [`GOVERNANCE.md`](../GOVERNANCE.md) §2.
 
 | CR | Title | Status | Notes |
+| [CR-DEA-ROL-27](CR-DEA-ROL-27-cross-catalogue-resolution-documentation.md) | Cross-Catalogue Resolution Documentation | Proposed (this PR) | Clarifies that partner catalogue publication and relationship-instance resolution are separate; updates stale dependency notes without changing unresolved status or asserting assignments. |
 | [CR-DEA-ROL-26](CR-DEA-ROL-26-opendeam-projection-receiver.md) | OpenDEAM Allocation Projection Receiver | Proposed (this PR) | Installs the root-model release event receiver, validates source commit/version/target/entity set/event identity, invokes the canonical root projector, and opens a PR containing only the generated allocation pointer. Does not update catalogue-owned OpenDEA metamodel release metadata or the validator pin. |
 |---|---|---|---|
 | [CR-DEA-ROL-01](CR-DEA-ROL-01-catalog-method-baseline.md) | Catalog Method and Governance Baseline | Merged (PR #2) | Establishes GOVERNANCE.md (change control, review roles, acceptance) and EVIDENCE.md (source classes, E0–E5 ratings, provenance), and the CR-DEA-ROL series conventions. Precedent: dea-catalog-business-capabilities CR-DEA-BC-01. |
