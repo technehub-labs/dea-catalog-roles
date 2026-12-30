@@ -11,12 +11,14 @@ model_relationships:
     rel_type: dependency
     cardinality: 0..N:0..N
     catalog: technehub-labs/dea-catalog-skills
-    status: unresolved
+    status: resolved
     note: >-
-      The Skills catalogue publishes canonical Skill identities. The unresolved
-      status means the Role catalogue's referenced Skill identities have not
-      yet been reconciled and validated as a complete cross-catalogue contract;
-      it does not mean the partner catalogue is empty.
+      All Skill identifiers referenced by published Role records resolve against
+      the Skills catalogue's canonical entity index. The cross-catalogue validator
+      completed with 0 failures and 0 warnings on 2026-12-30 (main commit
+      5b617797817e90aa39157645b1abb2a96022cc9f; Actions run 52721366896).
+      This confirms reference identity resolution; it does not assert that an
+      Actor possesses or has demonstrated any required Skill.
 
   - from_entity: dea:entity-role
     from_alias: ROL
@@ -28,8 +30,9 @@ model_relationships:
     catalog: technehub-labs/dea-catalog-actors
     status: unresolved
     note: >-
-      The Actors catalogue publishes canonical Actor identities. The unresolved
-      status means no validated Actor-to-Role fulfilment assertions have been
-      admitted and reconciled as a cross-catalogue relationship set. Actor
-      publication alone does not establish assignment. The upstream Role ->
-      Actor inverse view retains cardinality 1:0..N.
+      The Actors catalogue publishes canonical Actor identities. Canonical fulfilment
+      is dea:fulfills (Actor -> Role), with dea:fulfilled-by as the Role -> Actor
+      inverse view, per CR-MET-025. The unresolved status means no validated,
+      temporal and provenance-bearing Actor-to-Role fulfilment assertions have
+      been admitted. Actor publication alone does not establish assignment;
+      the inverse view retains cardinality 1:0..N.

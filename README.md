@@ -183,9 +183,11 @@ For an Enterprise Architect, the Role definition establishes architecture respon
 
 ### Relationship publication and resolution
 
-The relationship declarations in [`dependencies.yaml`](dependencies.yaml) describe the catalogue's cross-repository contracts. The manifest currently records the Skill and Actor dependencies as `unresolved`. This is a relationship-resolution state, not a statement that the partner catalogues lack entity records. Both partner catalogues publish canonical identities: the Actors catalogue currently indexes nine Actor records, and the Skills catalogue publishes its own canonical Skill identities.
+The relationship declarations in [`dependencies.yaml`](dependencies.yaml) describe the catalogue's cross-repository contracts. Both partner catalogues publish canonical identities: the Actors catalogue indexes nine Actor records, and the Skills catalogue publishes its canonical Skill identities.
 
-For Skills, resolution requires the Role catalogue's referenced Skill identifiers to be reconciled against the Skills catalogue and validated as a complete cross-catalogue contract. For Actors, publication makes stable performer identities available, but it does not create an assignment. A Role-to-Actor fulfilment relationship is resolved only when the canonical Actor → Role `dea:fulfills` assertion is explicitly recorded with its required temporal context and provenance, then validated. The manifest status must not be changed merely because partner records exist.
+For Skills, all Skill identifiers referenced by the published Role records now resolve against the Skills catalogue's canonical entity index. The cross-catalogue validator completed with zero failures and zero warnings on 2026-12-30 (main commit `5b617797817e90aa39157645b1abb2a96022cc9f`; Actions run `52721366896`). The SKL → ROL dependency is therefore recorded as `resolved` for the published reference set. This does not assert that an Actor possesses or has demonstrated a required Skill.
+
+For Actors, publication makes stable performer identities available, but it does not create an assignment. The canonical relationship is Actor → Role `dea:fulfills`, with inverse Role → Actor `dea:fulfilled-by`. A fulfilment assertion is resolved only when it is explicitly recorded with temporal context and required provenance, then validated. No such Actor-to-Role assertion set has yet been admitted, so the ROL → AC dependency remains `unresolved`.
 
 The Skills catalogue remains authoritative for Skill identities and definitions; the Actors catalogue remains authoritative for Actor identities and definitions. Cross-catalogue validation and governed relationship instances, rather than prose or a diagram, determine whether each dependency is resolved.
 
