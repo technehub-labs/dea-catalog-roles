@@ -81,8 +81,12 @@ def prepare_projection(event_file: Path, model_file: Path, checkout: Path, point
         raise EventError("checked-out root model VERSION does not match model.version")
     sys.path.insert(0, str(checkout / "scripts"))
     from project_catalogue_allocation import project_pointer, render_pointer
+    from sync_catalogue_pointer_metadata import sync_catalogue_status
     pointer = yaml.safe_load(pointer_file.read_text(encoding="utf-8"))
+    catalog_file = pointer_file.parent / "CATALOG.yaml"
+    catalog = yaml.safe_load(catalog_file.read_text(encoding="utf-8"))
     projected = project_pointer(model, pointer, repository)
+    projected = sync_catalogue_status(catalog, projected)
     rendered = render_pointer(projected, str(model["model"]["version"]))
     if rendered == pointer_file.read_text(encoding="utf-8"):
         print(f"UNCHANGED: {pointer_file} already reflects {payload['root_model_ref']}")

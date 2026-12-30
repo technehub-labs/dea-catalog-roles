@@ -12,7 +12,7 @@ Normative for how this repository changes. Established by **CR-DEA-ROL-01**.
 | Canonical role admission or removal | Evidence trail + review per EVIDENCE.md |
 | Role instance shape (`entities/v1-alpha/`) | Schema-valid against vendored `role.schema.json`; CI blocking |
 | Cross-catalog references (`skills:`, `actors:`) | Must resolve per `check_cross_catalog_refs.py`; warning only while the partner catalog has no published entities |
-| `metamodel-pointer.yaml` | Regenerated from the OpenDEAM root model fan-out only; never hand-edited |
+| `metamodel-pointer.yaml` | Allocation fields are generated only from the OpenDEAM root model fan-out. Catalogue-owned metadata is synchronized from `CATALOG.yaml` by `scripts/sync_catalogue_pointer_metadata.py`; CI enforces equality. Neither class of field is hand-edited. |
 | Record shape | Owned by `dea-metamodel`; reconciled here via CR, never redefined |
 | Vendored schemas (`schemas/`) | Mirror `dea-metamodel` at the pinned version; drift is a CR-level change |
 

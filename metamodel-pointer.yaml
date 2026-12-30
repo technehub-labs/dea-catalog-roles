@@ -2,7 +2,7 @@
 catalog:
   name: Role
   repo: technehub-labs/dea-catalog-roles
-  status: proposed
+  status: active
 links:
   github: https://github.com/technehub-labs/dea-catalog-roles
   metamodel_repo: https://github.com/technehub-labs/dea-metamodel
