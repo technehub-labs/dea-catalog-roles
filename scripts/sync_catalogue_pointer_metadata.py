@@ -15,7 +15,10 @@ class PointerMetadataError(ValueError):
 
 
 def _catalogue_status(catalog: dict[str, Any]) -> str:
-    status = (catalog.get("catalog") or {}).get("status")
+    block = catalog.get("catalog")
+    if not isinstance(block, dict):
+        raise PointerMetadataError("CATALOG.yaml must contain a catalog mapping")
+    status = block.get("status")
     if not isinstance(status, str) or not status.strip():
         raise PointerMetadataError("CATALOG.yaml must declare a non-empty catalog.status")
     return status.strip()
@@ -33,7 +36,10 @@ def sync_catalogue_status(catalog: dict[str, Any], pointer: dict[str, Any]) -> d
 def validate_catalogue_status(catalog: dict[str, Any], pointer: dict[str, Any]) -> None:
     """Fail if the pointer's catalogue-owned status differs from CATALOG.yaml."""
     expected = _catalogue_status(catalog)
-    actual = (pointer.get("catalog") or {}).get("status")
+    pointer_catalog = pointer.get("catalog")
+    if not isinstance(pointer_catalog, dict):
+        raise PointerMetadataError("metamodel-pointer.yaml must contain a catalog mapping")
+    actual = pointer_catalog.get("status")
     if actual != expected:
         raise PointerMetadataError(
             f"catalogue status drift: CATALOG.yaml declares {expected!r}, "
@@ -50,7 +56,8 @@ def main() -> int:
 
     try:
         catalog = yaml.safe_load(args.catalog.read_text(encoding="utf-8"))
-        pointer = yaml.safe_load(args.pointer.read_text(encoding="utf-8"))
+        original_text = args.pointer.read_text(encoding="utf-8")
+        pointer = yaml.safe_load(original_text)
         if not isinstance(catalog, dict) or not isinstance(pointer, dict):
             raise PointerMetadataError("catalog and pointer documents must be YAML mappings")
         if args.check:
@@ -59,8 +66,10 @@ def main() -> int:
             return 0
         updated = sync_catalogue_status(catalog, pointer)
         if updated != pointer:
+            first_line = original_text.splitlines()[0] if original_text.splitlines() else ""
+            header = first_line + "\n" if first_line.startswith("# Allocation projection from OpenDEAM ") else ""
             args.pointer.write_text(
-                yaml.safe_dump(updated, sort_keys=False, allow_unicode=True),
+                header + yaml.safe_dump(updated, sort_keys=False, allow_unicode=True),
                 encoding="utf-8",
             )
             print(f"UPDATED: {args.pointer} catalogue status from {args.catalog}")
