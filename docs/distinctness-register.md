@@ -105,7 +105,7 @@ cluster.
 | — | Patient Experience Manager | The Manager owns feedback, complaints, service recovery and experience improvement. The candidate classifies and routes incoming requests before fulfilment; it does not own experience outcomes or service recovery. |
 | — | Service Assurance Auditor | The Auditor independently reviews assurance controls and records and tracks remediation. The candidate routes operational requests; it does not perform independent assurance. |
 
-The current 1,252-record corpus has no normalized Role name or identifier for Service Desk Analyst, Service Request Analyst, Triage Analyst or Service Intake Analyst. The closest published roles above are adjacent, not equivalent on their current definitions.
+A catalogue-ID sweep found no existing `roles:` identifier for `service-desk`, `service-request`, `triage` or `intake`. The closest published roles above are adjacent, not equivalent on their current definitions.
 
 **Evidence supporting the responsibility bundle (not title copying):**
 - PeopleCert, ITIL 4 Service Request Management: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-service-request-management-3690
