@@ -89,6 +89,33 @@ cluster.
 
 **Sweep outcome:** distinct; no merge. (Relationship Manager row appended to the commercial & sourcing boundary set.)
 
+## Candidate cluster: service request intake and triage (swept 2026-12-30)
+
+**Candidate:** Service Request Triage Analyst (`roles:role-service-request-triage-analyst`; issue #58).  
+**Accountability:** Classifies inbound service requests against published criteria, assesses priority within delegated rules, routes or recommends routing to the appropriate fulfilment path, and escalates ambiguous or exceptional cases. It does not own the service, approve every request, fulfil the request, or resolve specialist work.
+
+| Candidate | Distinct from | Distinctness argument |
+|---|---|---|
+| Service Request Triage Analyst | IT Service Management Analyst | The existing Analyst analyses ITSM data and processes to inform planning and investment. The candidate makes bounded case-level classification, prioritisation and routing decisions on individual inbound requests. Different unit of work and decision output. |
+| — | IT Service Management Operations Coordinator | The Coordinator schedules and records day-to-day ITSM activities. The candidate determines the appropriate category and fulfilment route for an individual request; it does not coordinate the wider operating calendar. |
+| — | Citizen Services Operations Manager | The Manager owns citizen-facing service delivery, queues, caseload and service standards. The candidate performs an intake function within an operation and has no service-wide accountability or ownership of queue performance. |
+| — | Service Provisioning Manager | The Manager owns the order-to-service fulfilment and activation chain. The candidate classifies and routes demand before fulfilment begins; it does not provision or activate the service. |
+| — | Service Assurance Manager | The Manager owns live-service quality, assurance KPIs, monitoring and degradation management. The candidate handles incoming demand and routing, not ongoing service-quality assurance. |
+| — | Service Designer | The Designer changes service journeys and delivery design. The candidate operates the established intake path against published criteria; design-time and steady-state responsibilities differ. |
+| — | Patient Experience Manager | The Manager owns feedback, complaints, service recovery and experience improvement. The candidate classifies and routes incoming requests before fulfilment; it does not own experience outcomes or service recovery. |
+| — | Service Assurance Auditor | The Auditor independently reviews assurance controls and records and tracks remediation. The candidate routes operational requests; it does not perform independent assurance. |
+
+A catalogue-ID sweep found no existing `roles:` identifier for `service-desk`, `service-request`, `triage` or `intake`. The closest published roles above are adjacent, not equivalent on their current definitions.
+
+**Evidence supporting the responsibility bundle (not title copying):**
+- PeopleCert, ITIL 4 Service Request Management: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-service-request-management-3690
+- UK Government, Support Hub Analyst: https://www.jobs.service.gov.uk/jobs/6afc5e1e55f177b7a1186ea7
+- Guy's and St Thomas' NHS Foundation Trust, Referral & Scheduling Coordinator / Patient Access Coordinator: https://www.nhsjobs.com/job/UK/London/London/Guys_St_Thomas_NHS_Foundation_Trust/Administration/Administration-v8417175
+- Salesforce, Key Workflows in IT Services: https://help.salesforce.com/s/articleView?id=service.it_srvcs_key_workflows.htm&language=en_US&type=5
+
+**Sweep outcome:** distinct on the current catalogue corpus; no merge with an existing Role is indicated. E4 distinctness is supported. This is not an E5 admission: the candidate remains outside `CATALOG.yaml` pending the required review and a defensible cross-catalogue Skill requirement. The candidate must not be copied into the canonical entity set solely because the demand-side organisation needs an addressable Role.
+
+
 ## Pending clusters
 
 - Claims Operations, Payments Operations, Citizen Services Operations:
