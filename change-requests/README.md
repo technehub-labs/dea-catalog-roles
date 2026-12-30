@@ -3,7 +3,7 @@
 This directory tracks formal change requests (CRs) for `technehub-labs/dea-catalog-roles`, per the `CR-DEA-ROL` series defined in [`GOVERNANCE.md`](../GOVERNANCE.md) §2.
 
 | CR | Title | Status | Notes |
-| [CR-DEA-ROL-28](CR-DEA-ROL-28-catalogue-status-pointer-conformance.md) | Catalogue Status Pointer Conformance | Proposed (this PR) | Establishes CATALOG.yaml as authority for catalogue publication status, synchronises only the non-allocation pointer status field, and adds a drift gate; preserves root-model lifecycle projection. |
+| [CR-DEA-ROL-28](CR-DEA-ROL-28-catalogue-status-pointer-conformance.md) | Catalogue Status Pointer Conformance | Implemented (PR #62) | Establishes CATALOG.yaml as authority for catalogue publication status, synchronises only the non-allocation pointer status field, and adds a drift gate; preserves root-model lifecycle projection. |
 | [CR-DEA-ROL-27](CR-DEA-ROL-27-cross-catalogue-resolution-documentation.md) | Cross-Catalogue Resolution Documentation | Proposed (this PR) | Clarifies that partner catalogue publication and relationship-instance resolution are separate; updates stale dependency notes without changing unresolved status or asserting assignments. |
 | [CR-DEA-ROL-26](CR-DEA-ROL-26-opendeam-projection-receiver.md) | OpenDEAM Allocation Projection Receiver | Proposed (this PR) | Installs the root-model release event receiver, validates source commit/version/target/entity set/event identity, invokes the canonical root projector, and opens a PR containing only the generated allocation pointer. Does not update catalogue-owned OpenDEA metamodel release metadata or the validator pin. |
 |---|---|---|---|
