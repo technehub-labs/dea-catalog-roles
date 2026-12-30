@@ -63,7 +63,7 @@ Role is a normative profile entity in the metamodel registry, allocated to Layer
 
 The adjacent Actor entity is also in L3, but is allocated to `L3-work-organization`. Actor represents the performer; Role represents the responsibilities and required competencies that the performer fulfils. This is a cross-building-block relationship within the same metamodel layer, not a reason to merge the two concepts.
 
-The root-model allocation pin (`v0.9.3`), the catalogue's compatibility metadata (`v0.3.0` in `CATALOG.yaml`) and the vendored schema's normative `metamodel_version` (`1.0.0`) are separate version fields. They must not be treated as interchangeable release numbers. The current `metamodel-pointer.yaml` carries the generated allocation and lifecycle projection; it does not contain the catalogue compatibility field.
+The root-model allocation pin (`v0.9.5`), the catalogue's compatibility metadata (`v0.3.0` in `CATALOG.yaml`) and the vendored schema's normative `metamodel_version` (`1.0.0`) are separate version fields. They must not be treated as interchangeable release numbers. The current `metamodel-pointer.yaml` carries the generated allocation and lifecycle projection; it does not contain the catalogue compatibility field.
 
 ## 3. Distinguishing Role from related concepts
 
@@ -379,9 +379,9 @@ The repository's CI includes entity validation, allocation validation, ingestion
 
 ### Lifecycle and publication status
 
-The catalogue envelope currently reports `active` and 1,252 canonical entities. The metamodel pointer still reports `proposed` for the catalogue status, while its root-model lifecycle projection correctly reports `existing` from OpenDEAM v0.9.5. These are separate status dimensions: `CATALOG.yaml` owns catalogue publication status; OpenDEAM owns the Role entity lifecycle. The pointer discrepancy is tracked by proposed [CR-DEA-ROL-28](change-requests/CR-DEA-ROL-28-catalogue-status-pointer-conformance.md), which establishes a deterministic metadata synchronisation and drift gate without changing generated allocation fields.
+The catalogue envelope and metamodel pointer both report `active` for catalogue publication status. The pointer separately reports `existing` for the Role entity lifecycle, sourced from OpenDEAM v0.9.5. Catalogue publication status and root-model entity lifecycle are distinct status dimensions with separate authorities.
 
-The manifest's unresolved dependency state remains a coordination item. It must not be interpreted as evidence that no Actor records are published, nor as evidence that a particular Actor has been assigned to a Role. See Section 4 for the distinction between catalogue publication, identifier availability and an asserted fulfilment relationship.
+The Actor dependency remains unresolved because no temporal, provenance-bearing Actor-to-Role fulfilment assertion has been admitted. The Skill dependency is resolved for the published Role reference set. Neither status should be interpreted as evidence that a particular Actor has been assigned to a Role or has demonstrated every required Skill. See Section 4 for the distinction between catalogue publication, identifier availability and an asserted fulfilment relationship.
 
 ## 12. Consuming this catalogue
 
