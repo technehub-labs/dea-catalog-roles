@@ -48,6 +48,12 @@ def test_rejects_missing_catalogue_status():
         sync_catalogue_status({"catalog": {}}, POINTER)
 
 
-def test_rejects_missing_pointer_catalog_mapping():
+@pytest.mark.parametrize("bad_pointer", [{"metamodel": {}}, {"catalog": "not-a-mapping"}])
+def test_rejects_missing_or_malformed_pointer_catalog_mapping(bad_pointer):
     with pytest.raises(PointerMetadataError, match="catalog mapping"):
-        sync_catalogue_status(CATALOG, {"metamodel": {}})
+        sync_catalogue_status(CATALOG, bad_pointer)
+
+
+def test_rejects_malformed_catalog_mapping():
+    with pytest.raises(PointerMetadataError, match="catalog mapping"):
+        sync_catalogue_status({"catalog": "not-a-mapping"}, POINTER)
