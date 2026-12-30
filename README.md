@@ -9,7 +9,7 @@
 **Repository:** `technehub-labs/dea-catalog-roles`  
 **Entity:** Role (`ROL`) · `dea:entity-role`  
 **OpenDEAM allocation:** L3 · `L3-people-skills-culture`  
-**Root-model allocation pin:** OpenDEAM v0.9.3  
+**Root-model allocation pin:** OpenDEAM v0.9.5  
 **Catalogue compatibility metadata:** `v0.3.0` in `CATALOG.yaml`  
 **Vendored schema metamodel version:** `1.0.0`  
 **Catalogue record:** `CATALOG.yaml`  
