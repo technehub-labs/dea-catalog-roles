@@ -379,7 +379,7 @@ The repository's CI includes entity validation, allocation validation, ingestion
 
 ### Lifecycle and publication status
 
-The catalogue envelope currently reports `active` and 1,252 canonical entities. The metamodel pointer currently reports `proposed` for the catalogue status. This is a repository metadata inconsistency, not a status that this README resolves or overrides. The lifecycle authority remains the pinned root model and the governed repository records. Reconciliation requires a separate change.
+The catalogue envelope currently reports `active` and 1,252 canonical entities. The metamodel pointer still reports `proposed` for the catalogue status, while its root-model lifecycle projection correctly reports `existing` from OpenDEAM v0.9.5. These are separate status dimensions: `CATALOG.yaml` owns catalogue publication status; OpenDEAM owns the Role entity lifecycle. The pointer discrepancy is tracked by proposed [CR-DEA-ROL-28](change-requests/CR-DEA-ROL-28-catalogue-status-pointer-conformance.md), which establishes a deterministic metadata synchronisation and drift gate without changing generated allocation fields.
 
 The manifest's unresolved dependency state remains a coordination item. It must not be interpreted as evidence that no Actor records are published, nor as evidence that a particular Actor has been assigned to a Role. See Section 4 for the distinction between catalogue publication, identifier availability and an asserted fulfilment relationship.
 
