@@ -15,12 +15,14 @@ CR-DEA-ROL-24: partner catalogs may publish in either layout:
     whose name contains `:` IS the record id, byte-identical to the id field)
 
 The partner's CATALOG.yaml is authoritative when present and parseable;
-otherwise the entities/ tree is walked (depth-bounded, both layouts).
+otherwise the entities/ tree is walked (depth-bounded, both layouts). Skills
+resolution is pinned to the immutable observed commit in dependencies.yaml.
 """
 
 import base64
 import json
 import pathlib
+import re
 import subprocess
 import sys
 from urllib.parse import quote
@@ -39,6 +41,20 @@ NAMESPACE_REPOS = {
 }
 
 MAX_WALK_DEPTH = 4
+SHA_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+
+
+def contents_api_path(repo: str, path: str, ref: str | None = None) -> str:
+    base = f"repos/{repo}/contents/{quote(path, safe='/')}"
+    return base + (f"?ref={quote(ref, safe='')}" if ref else "")
+
+
+def load_skills_ref() -> str:
+    dependencies = yaml.safe_load((ROOT / "dependencies.yaml").read_text(encoding="utf-8")) or {}
+    ref = (((dependencies.get("validation_baseline") or {}).get("skills_target") or {}).get("observed_commit"))
+    if not isinstance(ref, str) or not SHA_PATTERN.fullmatch(ref):
+        raise RuntimeError("dependencies.yaml must declare a full immutable Skills commit under validation_baseline.skills_target.observed_commit")
+    return ref
 
 
 class NotFound(Exception):
@@ -64,7 +80,7 @@ def _blob_text(repo: str, sha: str) -> str:
     return base64.b64decode(blob["content"]).decode("utf-8")
 
 
-def _walk_yaml_ids(repo: str, api_path: str, depth: int = 0):
+def _walk_yaml_ids(repo: str, api_path: str, depth: int = 0, ref: str | None = None):
     """Yield entity ids under a contents-API directory, in either layout."""
     if depth > MAX_WALK_DEPTH:
         return
@@ -79,16 +95,16 @@ def _walk_yaml_ids(repo: str, api_path: str, depth: int = 0):
                 yield entry["name"]
             yield from _walk_yaml_ids(
                 repo,
-                f"repos/{repo}/contents/{quote(entry['path'], safe='/')}",
-                depth + 1)
+                contents_api_path(repo, entry['path'], ref),
+                depth + 1, ref)
 
 
-def collect_ids(repo: str) -> set | None:
+def collect_ids(repo: str, ref: str | None = None) -> set | None:
     """Return the set of entity ids published by a catalog repo, or None
     if the repo has no entities/ directory yet (nothing published)."""
     # 1. authoritative: the partner's CATALOG.yaml
     try:
-        meta = gh_api(f"repos/{repo}/contents/CATALOG.yaml")
+        meta = gh_api(contents_api_path(repo, "CATALOG.yaml", ref))
         catalog = yaml.safe_load(base64.b64decode(meta["content"]))
         block = (catalog or {}).get("catalog") or {}
         ids = {e["id"] for e in block.get("entities") or []
@@ -101,14 +117,14 @@ def collect_ids(repo: str) -> set | None:
         pass  # malformed/unreadable catalog: fall back to the tree walk
     # 2. fallback: walk entities/ (legacy flat or CR-MET-024 sharded)
     try:
-        entries = gh_api(f"repos/{repo}/contents/entities")
+        entries = gh_api(contents_api_path(repo, "entities", ref))
     except NotFound:
         return None
     ids = set()
     for entry in entries:
         if entry["type"] == "dir":
             ids.update(_walk_yaml_ids(
-                repo, f"repos/{repo}/contents/{quote(entry['path'], safe='/')}"))
+                repo, contents_api_path(repo, entry['path'], ref), ref=ref))
         elif entry["name"].endswith((".yaml", ".yml")):
             content = yaml.safe_load(_blob_text(repo, entry["sha"]))
             if isinstance(content, dict) and content.get("id"):
@@ -118,6 +134,11 @@ def collect_ids(repo: str) -> set | None:
 
 def main() -> int:
     failures = warnings = 0
+    try:
+        skills_ref = load_skills_ref()
+    except Exception as exc:
+        sys.exit(f"FAIL Skills pin configuration: {exc}")
+    print(f"Skills target identity resolution pinned to {skills_ref}")
     namespace_ids: dict[str, set | None] = {}
 
     for path in sorted((ROOT / "entities").rglob("*.yaml")):
@@ -134,7 +155,7 @@ def main() -> int:
                 continue
             if namespace not in namespace_ids:
                 try:
-                    namespace_ids[namespace] = collect_ids(repo)
+                    namespace_ids[namespace] = collect_ids(repo, skills_ref if namespace == "skills" else None)
                 except Exception as e:
                     print(f"WARN could not query {repo}: {e}")
                     namespace_ids[namespace] = None
