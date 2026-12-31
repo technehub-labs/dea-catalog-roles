@@ -21,6 +21,7 @@ otherwise the entities/ tree is walked (depth-bounded, both layouts).
 import base64
 import json
 import pathlib
+import re
 import subprocess
 import sys
 from urllib.parse import quote
