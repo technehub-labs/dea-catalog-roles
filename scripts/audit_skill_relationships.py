@@ -65,6 +65,16 @@ def summarize(records: list[tuple[str, dict]]) -> dict:
     def counts(field: str) -> dict:
         return dict(sorted(Counter(item[field] for item in relationships).items()))
 
+    # Surface exception rows for owner review. Do not infer or repair missing
+    # evidence, and do not treat a "manual" source type as verified.
+    manual_records = [
+        item for item in relationships if item["provenance_type"] == "manual"
+    ]
+    missing_reference_records = [
+        item for item in relationships
+        if item["provenance_reference"] in {"<missing>", "<empty>"}
+    ]
+
     return {
         "scope": "Role relationships where relationship_type == requires and target_id starts with skills:",
         "relationship_instances": len(relationships),
@@ -73,6 +83,8 @@ def summarize(records: list[tuple[str, dict]]) -> dict:
         "relationship_status": counts("status"),
         "provenance_type": counts("provenance_type"),
         "provenance_verification_status": counts("provenance_verification_status"),
+        "manual_provenance_records": manual_records,
+        "missing_reference_records": missing_reference_records,
         "missing_or_empty": {
             "relationship_id": sum(x["relationship_id"] in {"<missing>", "<empty>"} for x in relationships),
             "relationship_status": sum(x["status"] in {"<missing>", "<empty>"} for x in relationships),
