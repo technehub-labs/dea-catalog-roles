@@ -36,3 +36,17 @@ model_relationships:
       temporal and provenance-bearing Actor-to-Role fulfilment assertions have
       been admitted. Actor publication alone does not establish assignment;
       the inverse view retains cardinality 1:0..N.
+
+# Immutable target observation used by the Role-side cross-catalogue identity check.
+# This is a reproducible observation, not yet a CR-024 owner-approved snapshot pair.
+validation_baseline:
+  skills_target:
+    repository: technehub-labs/dea-catalog-skills
+    observed_commit: e94b18245d6b2f5958a72e6ff087f0ec1c537dd9
+    observed_at: '2026-12-31'
+    version_label: observed-main-2026-12-31
+    status: observed_pending_cr024_pin_approval
+    historical_observation:
+      commit: c8e66ce75f9e6e63fe0eaef563456aea595f2f4a
+      observed_at: '2026-12-30'
+      version_label: observed-main-2026-12-30
