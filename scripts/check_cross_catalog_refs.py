@@ -15,7 +15,8 @@ CR-DEA-ROL-24: partner catalogs may publish in either layout:
     whose name contains `:` IS the record id, byte-identical to the id field)
 
 The partner's CATALOG.yaml is authoritative when present and parseable;
-otherwise the entities/ tree is walked (depth-bounded, both layouts).
+otherwise the entities/ tree is walked (depth-bounded, both layouts). Skills
+resolution is pinned to the immutable observed commit in dependencies.yaml.
 """
 
 import base64
@@ -123,7 +124,7 @@ def collect_ids(repo: str, ref: str | None = None) -> set | None:
     for entry in entries:
         if entry["type"] == "dir":
             ids.update(_walk_yaml_ids(
-                repo, f"repos/{repo}/contents/{quote(entry['path'], safe='/')}"))
+                repo, contents_api_path(repo, entry['path'], ref), ref=ref))
         elif entry["name"].endswith((".yaml", ".yml")):
             content = yaml.safe_load(_blob_text(repo, entry["sha"]))
             if isinstance(content, dict) and content.get("id"):
