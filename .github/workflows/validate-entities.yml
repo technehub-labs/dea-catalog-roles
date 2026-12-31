@@ -21,9 +21,11 @@ jobs:
       - name: catalogue pointer metadata conformance
         run: python scripts/sync_catalogue_pointer_metadata.py --check
       - name: projection receiver and metadata contract tests
-        run: python -m pytest -q tests/test_projection_event.py tests/test_catalogue_pointer_metadata.py tests/test_cross_catalog_refs.py tests/test_skill_relationship_audit.py tests/test_skill_relationship_audit_details.py
+        run: python -m pytest -q tests/test_projection_event.py tests/test_catalogue_pointer_metadata.py tests/test_cross_catalog_refs.py tests/test_skill_relationship_audit.py tests/test_skill_relationship_audit_details.py tests/test_skill_relationship_evidence.py
       - name: Role-to-Skill relationship status and provenance audit
         run: python scripts/audit_skill_relationships.py
+      - name: Role-to-Skill provenance reference granularity audit
+        run: python scripts/audit_skill_relationship_evidence.py
       - name: cross-catalog references
         env:
           GH_TOKEN: ${{ github.token }}
